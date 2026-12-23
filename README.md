@@ -1,0 +1,7 @@
+# Nlswoom
+
+Static website for nlswoom.site. No build step: serve this folder as it is.
+
+- `config.js`: OGAds link, ads on or off, test mode
+- `ad.html`: Adsterra 300x250 banner code
+- `games/`: songs, charts, pictures and videos
