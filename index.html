@@ -84,7 +84,7 @@ h1{width:100%}h1 .logo{width:min(100%,560px)}.say p{font-size:clamp(20px,2.4vw,2
 <main><section class="band" id="games"><div class="in"><h2>Pick a game</h2><div id="open"></div><div id="four"></div><div id="locked"></div></div></section>
 
 <style>
-.ad{display:grid;justify-items:center;gap:6px;padding:0 16px 56px}.ad small{font-size:14px}.ad.dark{color:var(--white)}.ad div{width:300px;height:250px;border-radius:12px;overflow:hidden;background:#fff9ef;color:var(--ink);display:grid;place-items:center;font-weight:700}.ad iframe{border:0;display:block}
+.ad{display:grid;justify-items:center;gap:4px;padding:0 16px 32px}.ad small{font-size:13px}.ad.dark{color:var(--white)}.ad div{width:300px;min-height:60px;border-radius:12px;overflow:hidden;background:#fff9ef;color:var(--ink);display:grid;place-items:center;font-weight:700}.ad[data-ad=banner] div{height:250px}.ad[data-ad=native] div{width:min(100%,680px)}.ad iframe{border:0;display:block;width:100%}
 #moves{background:var(--green)}
 #mv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:32px}
 #mv div{text-align:center;font-weight:900;font-size:20px}#mv canvas{margin-bottom:10px}#mv small{display:block;font:500 15px/1.35 Rubik,sans-serif}
@@ -93,9 +93,9 @@ h1{width:100%}h1 .logo{width:min(100%,560px)}.say p{font-size:clamp(20px,2.4vw,2
 footer{background:var(--coral);font-weight:700}footer .in{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}footer .logo{width:200px}
 footer .logo{filter:none}footer{padding-block:34px!important}
 </style>
-<aside class="ad dark" style="background:var(--ink)" aria-label="Ad"><small>Ad</small><div>300 x 250 banner</div></aside>
+<aside class="ad dark" data-ad="banner" style="background:var(--ink)" aria-label="Ad"><small>Ad</small><div>300 x 250 banner</div></aside>
 <section class="band" id="moves"><div class="in"><h2>Six moves to learn</h2><div id="mv"></div>
-<div id="how"><div><h3>Do the move</h3><p>A tile falls to the line. Blink, wink or punch when it lands.</p></div><div><h3>Watch the score climb</h3><p>It starts at 0. From level 1 it goes up with every move you make.</p></div><div><h3>Finish for three stars</h3><p>Reach the end of the song and all three stars fill up. Excellent!</p></div></div></div></section><aside class="ad" style="background:var(--green)" aria-label="Ad"><small>Ad</small><div>300 x 250 banner</div></aside></main>
+<div id="how"><div><h3>Do the move</h3><p>A tile falls to the line. Blink, wink or punch when it lands.</p></div><div><h3>Watch the score climb</h3><p>It starts at 0. From level 1 it goes up with every move you make.</p></div><div><h3>Finish for three stars</h3><p>Reach the end of the song and all three stars fill up. Excellent!</p></div></div></div></section><aside class="ad" data-ad="native" style="background:var(--green)" aria-label="Ad"><small>Ads</small><div>Native banner</div></aside></main>
 <footer class="band"><div class="in"><svg class="logo" viewBox="-90 -820 5230 960" role="img" aria-label="Nlswoom"><use href="#mark"/></svg><span>Every new video becomes a new game here.</span><a class="btn" href="#top">Back to top</a></div></footer>
 
 <style>
@@ -198,7 +198,9 @@ $('adult').onchange = e => { $('go').disabled = !e.target.checked; };
 $('go').onclick = () => { if (SITE.test) won(); else location.href = SITE.offerUrl; };
 $('shut').onclick = () => gate.close();
 // Adsterra banners: plain spaces on the page, never tied to the unlock
-document.querySelectorAll('.ad').forEach(a => { if (SITE.adsReady && !SITE.test) a.lastElementChild.innerHTML = '<iframe src="ad.html" title="Ad" width="300" height="250" scrolling="no"></iframe>'; else if (!SITE.test) a.hidden = true; });
+const ADS = { banner: ['ad.html', 250], native: ['native.html', 200] };
+document.querySelectorAll('.ad').forEach(a => { const [src, h] = ADS[a.dataset.ad]; if (SITE.test) return; if (!SITE.adsReady) { a.hidden = true; return; } a.lastElementChild.innerHTML = `<iframe src="${src}" title="Ad" height="${h}" scrolling="no"></iframe>`; });
+addEventListener('message', e => { if (e.origin !== location.origin || !e.data?.nlsAd) return; const a = document.querySelector(`.ad[data-ad="${e.data.nlsAd}"]`); if (!a) return; a.hidden = !e.data.h; const f = a.querySelector('iframe'); if (f && e.data.h) f.height = Math.min(e.data.h, 900); });
 
 // ---------- player ----------
 const cv = $('play'), vid = $('vid'), veil = $('veil'), dlg = $('dlg'), bufs = {}, TOP = 10000;

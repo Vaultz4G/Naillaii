@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ads</title><meta name="robots" content="noindex"><style>body{margin:0;overflow:hidden;background:#FFF9EF;color:#1B1424}#box{display:flow-root;padding:1px 0}</style></head><body>
+<!-- Adsterra: Native Banner -->
+<div id="box"><script async fetchpriority="high" data-cfasync="false" src="https://bellnewyork.org/21/e7c66d052840a4757a0556574a182f85"></script>
+<div id="container-e7c66d052840a4757a0556574a182f85"></div></div>
+<script>
+// tell the page how tall the ad is, so an empty ad never leaves a hole
+{ const say = h => parent.postMessage({ nlsAd: 'native', h }, location.origin), size = () => Math.ceil(document.getElementById('box').getBoundingClientRect().height);
+  const watch = new ResizeObserver(() => { const h = size(); if (h > 20) say(h); }); watch.observe(document.getElementById('box'));
+  setTimeout(() => { if (size() <= 20) say(0); }, 8000); }
+</script>
+</body></html>

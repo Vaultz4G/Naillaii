@@ -1,4 +1,20 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Ad</title><meta name="robots" content="noindex"><style>body{margin:0;overflow:hidden}</style></head><body>
-<!-- Paste the Adsterra 300x250 banner code here. Banner only, no popunder. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ad</title><meta name="robots" content="noindex"><style>body{margin:0;overflow:hidden}#box{width:300px}#box iframe{display:block}</style></head><body>
+<!-- Adsterra: Banner 300x250 -->
+<div id="box"><script>
+  atOptions = {
+    'key' : 'fe6a63a8b9d875c5a8b07b0defbeb0ac',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bellnewyork.org/22/fe6a63a8b9d875c5a8b07b0defbeb0ac"></script></div>
+<script>
+// tell the page how tall the ad is, so an empty ad never leaves a hole
+{ const say = h => parent.postMessage({ nlsAd: 'banner', h }, location.origin), size = () => Math.ceil(document.getElementById('box').getBoundingClientRect().height);
+  const watch = new ResizeObserver(() => { const h = size(); if (h > 20) say(h); }); watch.observe(document.getElementById('box'));
+  setTimeout(() => { if (size() <= 20) say(0); }, 8000); }
+</script>
 </body></html>
