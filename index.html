@@ -91,12 +91,14 @@ h1{width:100%}h1 .logo{width:min(100%,560px)}.say p{font-size:clamp(20px,2.4vw,2
 #how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px;border-top:5px solid var(--ink);padding-top:28px}#how h3{font-size:24px;margin-bottom:6px}
 @media(max-width:760px){#mv{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}#how{grid-template-columns:minmax(0,1fr);gap:20px}}
 footer{background:var(--coral);font-weight:700}footer .in{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}footer .logo{width:200px}
-footer .logo{filter:none}footer{padding-block:34px!important}
+#legal{display:flex;gap:18px;align-items:center}#legal a,#legal button{font:inherit;color:inherit;background:none;border:0;padding:10px 0;text-decoration:underline;cursor:pointer}
+#ask{position:fixed;left:12px;right:12px;bottom:12px;z-index:5;max-width:640px;margin:auto;background:var(--white);border:5px solid var(--ink);border-radius:24px;padding:16px 18px;display:grid;gap:12px}#ask div{display:grid;grid-template-columns:1fr 1fr;gap:12px}#ask .btn{min-height:48px;box-shadow:none}#ask a{color:inherit;font-weight:700}footer{padding-block:34px!important}
 </style>
 <aside class="ad dark" data-ad="banner" style="background:var(--ink)" aria-label="Ad"><small>Ad</small><div>300 x 250 banner</div></aside>
 <section class="band" id="moves"><div class="in"><h2>Six moves to learn</h2><div id="mv"></div>
 <div id="how"><div><h3>Do the move</h3><p>A tile falls to the line. Blink, wink or punch when it lands.</p></div><div><h3>Watch the score climb</h3><p>It starts at 0. From level 1 it goes up with every move you make.</p></div><div><h3>Finish for three stars</h3><p>Reach the end of the song and all three stars fill up. Excellent!</p></div></div></div></section><aside class="ad" data-ad="native" style="background:var(--green)" aria-label="Ad"><small>Ads</small><div>Native banner</div></aside></main>
-<footer class="band"><div class="in"><svg class="logo" viewBox="-90 -820 5230 960" role="img" aria-label="Nlswoom"><use href="#mark"/></svg><span>Every new video becomes a new game here.</span><a class="btn" href="#top">Back to top</a></div></footer>
+<footer class="band"><div class="in"><svg class="logo" viewBox="-90 -820 5230 960" role="img" aria-label="Nlswoom"><use href="#mark"/></svg><span>Every new video becomes a new game here.</span><span id="legal"><a href="privacy.html">Privacy</a><button id="choices">Ad choices</button></span><a class="btn" href="#top">Back to top</a></div></footer>
+<aside id="ask" aria-label="Ad choice" hidden><p>Ads keep these games free. Can our ad partners use cookies to show and measure them? <a href="privacy.html">Privacy</a></p><div><button class="btn" id="no">Reject</button><button class="btn" id="yes">Accept</button></div></aside>
 
 <style>
 dialog{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:var(--ink);color:var(--white)}
@@ -123,7 +125,7 @@ dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
 #gate .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}#test{font-size:15px;margin-top:18px}
 </style>
 <dialog id="gate" aria-labelledby="gh"><h2 id="gh">Unlock game 4</h2><p id="gp">Finish one short offer and the game opens.</p>
-<section id="offer"><div id="slot">The offer goes here</div><label><input type="checkbox" id="adult">I am 18 or older</label><button class="btn hot" id="go" disabled>Go to the offer</button></section>
+<section id="offer"><div id="slot">The offer goes here</div><label><input type="checkbox" id="adult">I am 18 or older</label><button class="btn hot" id="go" disabled>Go to the offer</button><p style="font-size:15px">Offer companies may use cookies. <a href="privacy.html" style="color:inherit">Privacy</a></p></section>
 <section id="won" hidden><button class="btn hot" id="now">Play game 4</button></section>
 <section><button class="btn" id="shut">Close</button></section><p id="test">Test mode: the offer spot is empty, so the button opens the game.</p></dialog>
 
@@ -199,7 +201,13 @@ $('go').onclick = () => { if (SITE.test) won(); else location.href = SITE.offerU
 $('shut').onclick = () => gate.close();
 // Adsterra banners: plain spaces on the page, never tied to the unlock
 const ADS = { banner: ['ad.html', 250], native: ['native.html', 200] };
-document.querySelectorAll('.ad').forEach(a => { const [src, h] = ADS[a.dataset.ad]; if (SITE.test) return; if (!SITE.adsReady) { a.hidden = true; return; } a.lastElementChild.innerHTML = `<iframe src="${src}" title="Ad" height="${h}" scrolling="no"></iframe>`; });
+const showAds = on => document.querySelectorAll('.ad').forEach(a => { const [src, h] = ADS[a.dataset.ad]; if (SITE.test) return; a.hidden = !on || !SITE.adsReady; a.lastElementChild.innerHTML = a.hidden ? '' : `<iframe src="${src}" title="Ad" height="${h}" scrolling="no"></iframe>`; });
+// Europe is asked before any ad loads. Elsewhere ads load, and "Ad choices" in the footer turns them off
+const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '', askFirst = !zone || /^(Europe|Arctic)\/|^Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)|^Asia\/(Nicosia|Famagusta)/.test(zone);
+let choice = null; try { choice = localStorage.getItem('nls-ads'); } catch {}
+const choose = c => { choice = c; try { localStorage.setItem('nls-ads', c); } catch {} $('ask').hidden = true; showAds(c === 'yes'); };
+$('yes').onclick = () => choose('yes'); $('no').onclick = () => choose('no'); $('choices').onclick = () => { $('ask').hidden = false; $('no').focus(); };
+showAds(choice ? choice === 'yes' : !askFirst); $('ask').hidden = SITE.test || !!choice || !askFirst;
 addEventListener('message', e => { if (e.origin !== location.origin || !e.data?.nlsAd) return; const a = document.querySelector(`.ad[data-ad="${e.data.nlsAd}"]`); if (!a) return; a.hidden = !e.data.h; const f = a.querySelector('iframe'); if (f && e.data.h) f.height = Math.min(e.data.h, 900); });
 
 // ---------- player ----------
