@@ -219,7 +219,7 @@ $('go').onclick = () => { if (SITE.test) won(); else location.href = SITE.offerU
 $('shut').onclick = () => gate.close();
 // Adsterra banners: plain spaces on the page, never tied to the unlock
 const ADS = { banner: ['ad.html', 250] };
-// Adsterra pop: loads once, only when ads are allowed
+// Adsterra Social Bar: loads once, only when ads are allowed
 let popOn = false;
 const showPop = on => { if (!on || popOn || SITE.test || !SITE.adsReady || !SITE.popUrl) return; popOn = true; const s = document.createElement('script'); s.dataset.cfasync = 'false'; s.src = SITE.popUrl; document.body.append(s); };
 const showAds = on => document.querySelectorAll('.ad').forEach(a => { const [src, h] = ADS[a.dataset.ad]; if (SITE.test) return; a.hidden = !on || !SITE.adsReady; a.lastElementChild.innerHTML = a.hidden ? '' : `<iframe src="${src}" title="Ad" height="${h}" scrolling="no"></iframe>`; });
