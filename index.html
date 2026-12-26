@@ -93,7 +93,7 @@ h1{width:100%}h1 .logo{width:min(100%,560px)}.say p{font-size:clamp(20px,2.4vw,2
 <div id="v-more" hidden><div class="head"><a class="btn" href="#games">Back</a><h2>Other songs</h2><a class="swap" href="#trending">See trending songs</a></div><div class="grid" id="more"></div></div></div></section>
 
 <style>
-.ad{display:grid;justify-items:center;gap:4px;padding:0 16px 32px}.ad small{font-size:13px}.ad.dark{color:var(--white)}.ad div{width:300px;min-height:60px;border-radius:12px;overflow:hidden;background:#fff9ef;color:var(--ink);display:grid;place-items:center;font-weight:700}.ad[data-ad=banner] div{height:250px}.ad[data-ad=native] div{width:min(72%,540px)}.ad[data-ad=native]{padding-bottom:20px}.ad iframe{border:0;display:block;width:100%}
+.ad{display:grid;justify-items:center;gap:4px;padding:0 16px 32px}.ad small{font-size:13px}.ad.dark{color:var(--white)}.ad div{width:300px;min-height:60px;border-radius:12px;overflow:hidden;background:#fff9ef;color:var(--ink);display:grid;place-items:center;font-weight:700}.ad[data-ad=banner] div{height:250px}.ad iframe{border:0;display:block;width:100%}
 #moves{background:var(--green)}
 #mv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:32px}
 #mv div{text-align:center;font-weight:900;font-size:20px}#mv canvas{margin-bottom:10px}#mv small{display:block;font:500 15px/1.35 Rubik,sans-serif}
@@ -105,7 +105,7 @@ footer{background:var(--coral);font-weight:700}footer .in{display:flex;flex-wrap
 </style>
 <aside class="ad dark" data-ad="banner" style="background:var(--ink)" aria-label="Ad"><small>Ad</small><div>300 x 250 banner</div></aside>
 <section class="band" id="moves"><div class="in"><h2>Six moves to learn</h2><div id="mv"></div>
-<div id="how"><div><h3>Do the move</h3><p>A tile falls to the line. Blink, wink or punch when it lands.</p></div><div><h3>Watch the score climb</h3><p>It starts at 0. From level 1 it goes up with every move you make.</p></div><div><h3>Finish for three stars</h3><p>Reach the end of the song and all three stars fill up. Excellent!</p></div></div></div></section><aside class="ad" data-ad="native" style="background:var(--green)" aria-label="Ad"><small>Ads</small><div>Native banner</div></aside></main>
+<div id="how"><div><h3>Do the move</h3><p>A tile falls to the line. Blink, wink or punch when it lands.</p></div><div><h3>Watch the score climb</h3><p>It starts at 0. From level 1 it goes up with every move you make.</p></div><div><h3>Finish for three stars</h3><p>Reach the end of the song and all three stars fill up. Excellent!</p></div></div></div></section></main>
 <footer class="band"><div class="in"><svg class="logo" viewBox="-90 -820 5230 960" role="img" aria-label="Nlswoom"><use href="#mark"/></svg><span>Every new video becomes a new game here.</span><span id="legal"><a href="privacy.html">Privacy</a><button id="choices">Ad choices</button></span><a class="btn" href="#top">Back to top</a></div></footer>
 <aside id="ask" aria-label="Ad choice" hidden><p>Ads keep these games free. Can our ad partners use cookies to show and measure them? <a href="privacy.html">Privacy</a></p><div><button class="btn" id="no">Reject</button><button class="btn" id="yes">Accept</button></div></aside>
 
@@ -218,14 +218,17 @@ $('adult').onchange = e => { $('go').disabled = !e.target.checked; };
 $('go').onclick = () => { if (SITE.test) won(); else location.href = SITE.offerUrl; };
 $('shut').onclick = () => gate.close();
 // Adsterra banners: plain spaces on the page, never tied to the unlock
-const ADS = { banner: ['ad.html', 250], native: ['native.html', 200] };
+const ADS = { banner: ['ad.html', 250] };
+// Adsterra pop: loads once, only when ads are allowed
+let popOn = false;
+const showPop = on => { if (!on || popOn || SITE.test || !SITE.adsReady || !SITE.popUrl) return; popOn = true; const s = document.createElement('script'); s.dataset.cfasync = 'false'; s.src = SITE.popUrl; document.body.append(s); };
 const showAds = on => document.querySelectorAll('.ad').forEach(a => { const [src, h] = ADS[a.dataset.ad]; if (SITE.test) return; a.hidden = !on || !SITE.adsReady; a.lastElementChild.innerHTML = a.hidden ? '' : `<iframe src="${src}" title="Ad" height="${h}" scrolling="no"></iframe>`; });
 // Europe is asked before any ad loads. Elsewhere ads load, and "Ad choices" in the footer turns them off
 const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '', askFirst = !zone || /^(Europe|Arctic)\/|^Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)|^Asia\/(Nicosia|Famagusta)/.test(zone);
 let choice = null; try { choice = localStorage.getItem('nls-ads'); } catch {}
-const choose = c => { choice = c; try { localStorage.setItem('nls-ads', c); } catch {} $('ask').hidden = true; showAds(c === 'yes'); };
+const choose = c => { choice = c; try { localStorage.setItem('nls-ads', c); } catch {} if (c === 'no' && popOn) return location.reload(); $('ask').hidden = true; showAds(c === 'yes'); showPop(c === 'yes'); };
 $('yes').onclick = () => choose('yes'); $('no').onclick = () => choose('no'); $('choices').onclick = () => { $('ask').hidden = false; $('no').focus(); };
-showAds(choice ? choice === 'yes' : !askFirst); $('ask').hidden = SITE.test || !!choice || !askFirst;
+{ const on = choice ? choice === 'yes' : !askFirst; showAds(on); showPop(on); } $('ask').hidden = SITE.test || !!choice || !askFirst;
 addEventListener('message', e => { if (e.origin !== location.origin || !e.data?.nlsAd) return; const a = document.querySelector(`.ad[data-ad="${e.data.nlsAd}"]`); if (!a) return; a.hidden = !e.data.h; const f = a.querySelector('iframe'); if (f && e.data.h) f.height = Math.min(e.data.h, 900); });
 
 // ---------- player ----------
