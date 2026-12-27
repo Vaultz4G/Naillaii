@@ -32,9 +32,11 @@ canvas{display:block;width:100%}
 </defs></svg>
 
 <style>
-#top{padding:20px max(5vw,16px) 0;overflow:clip}
+#top{padding:20px max(5vw,16px) 0;overflow-x:clip}
 nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
-nav .logo{width:clamp(130px,20vw,190px)}nav div{display:flex;gap:4px}
+nav .logo{width:clamp(130px,20vw,190px)}.bar{display:flex;gap:4px;align-items:center;position:relative}
+#lines{width:50px;height:48px;display:grid;place-items:center;background:var(--white);border:3px solid var(--ink);border-radius:14px;padding:0;cursor:pointer;box-shadow:0 4px 0 var(--ink)}#lines svg{width:26px;stroke:var(--ink);stroke-width:3.600;stroke-linecap:round}
+#menu{position:absolute;right:0;top:62px;z-index:8;width:210px;background:var(--white);border:4px solid var(--ink);border-radius:22px;padding:10px;box-shadow:0 6px 0 var(--ink);display:grid}#menu strong{font-weight:900;padding:12px 12px 4px;margin-top:6px;border-top:3px solid var(--ink)}#menu a{display:flex;align-items:center;gap:10px;min-height:46px}#menu svg{width:24px;height:24px;fill:currentColor}
 nav div a{color:inherit;font-weight:700;text-decoration:none;padding:12px;border-radius:12px}nav div a:hover{background:#1b142418}
 .poster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:3vw;align-items:end}
 .say{align-self:center;padding-block:24px 48px;display:grid;gap:22px;justify-items:start}
@@ -45,12 +47,11 @@ h1{width:100%}h1 .logo{width:min(100%,560px)}.say p{font-size:clamp(20px,2.4vw,2
 @media(max-width:760px){.poster{grid-template-columns:minmax(0,1fr);gap:0}.say{padding-block:28px 0;gap:18px}#stage{max-width:520px;margin:auto}}
 </style>
 <header id="top"><div class="in">
-<nav><a href="#top" aria-label="Nlswoom, home"><svg class="logo" viewBox="-90 -820 5230 960" aria-hidden="true"><use href="#mark"/></svg></a><div><a href="#games">Games</a><a href="#moves">Moves</a></div></nav>
+<nav><a href="#top" aria-label="Nlswoom, home"><svg class="logo" viewBox="-90 -820 5230 960" aria-hidden="true"><use href="#mark"/></svg></a><div class="bar"><a href="#games">Games</a><button id="lines" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h24M4 12.700h24M4 19.300h24M4 26h24"/></svg></button><div id="menu" hidden><a href="#moves">Moves</a><strong>Visit us</strong><a href="https://www.youtube.com/@factdough" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 4h16a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm5.500 4v8l7-4z"/></svg>YouTube</a><a href="https://www.instagram.com/factdough" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8 3h8l2 3h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3zm4 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></svg>Instagram</a></div></div></nav>
 <div class="poster"><div class="say">
 <h1 aria-label="Nlswoom"><svg class="logo" viewBox="-90 -820 5230 960" aria-hidden="true"><use href="#mark"/><g clip-path="url(#ey)"><g class="lid"><rect x="2700" y="-640" width="1450" height="680" fill="#D9653A"/><path d="M2700 0h1450" stroke="#1B1424" stroke-width="90"/></g></g></svg></h1>
 <p>Games you play with your face. Hit play, follow the beat, fill all three stars.</p>
 <div><button class="btn hot" id="hero-play"><svg viewBox="0 0 20 20"><path d="M4 1l14 9-14 9z"/></svg>Play game 1</button><a class="btn" href="#games">All games</a></div>
-<section class="visit"><strong>Every new video becomes a new game here.</strong><div><span>Visit us</span><a class="btn" href="https://www.youtube.com/@factdough" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 4h16a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm5.500 4v8l7-4z"/></svg>YouTube</a><a class="btn" href="https://www.instagram.com/factdough" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8 3h8l2 3h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3zm4 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></svg>Instagram</a></div></section>
 </div><canvas id="stage" width="1200" height="1100" role="img" aria-label="The game character blinking, tapping a finger and wiggling toes as beat tiles fall"></canvas></div>
 </div></header>
 
@@ -328,6 +329,11 @@ document.addEventListener('visibilitychange', () => document.hidden && pause());
 addEventListener('keydown', e => { if (!dlg.open || e.repeat) return;
   if (e.code === 'Space' && state !== 'end') { e.preventDefault(); toggle(); } });
 addEventListener('keyup', e => { if (dlg.open && e.code === 'Space' && state !== 'end') e.preventDefault(); });
+// the menu in the corner
+const menu = on => { $('menu').hidden = !on; $('lines').setAttribute('aria-expanded', on); };
+$('lines').onclick = () => menu($('menu').hidden);
+document.addEventListener('click', e => { if (!e.target.closest('#lines') && !e.target.closest('#menu strong')) menu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('menu').hidden) { menu(false); $('lines').focus(); } });
 // two sections, each with its own address: #trending and #body (#other is the old one and still works). Anything else is the home page
 function route() {
   const h = location.hash, on = h === '#trending' ? 'v-trend' : h === '#body' || h === '#other' ? 'v-more' : 'pick';
