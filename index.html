@@ -5,7 +5,7 @@
 <link rel="icon" href="eyes-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="eyes-apple-180.png">
 <meta name="description" content="Musical games you play with your face and hands. Hit play, follow the beat, fill all three stars.">
-<meta name="claude:search" content="Nlswoom is a small games website of musical face and body challenges that play like videos. A visitor picks a game card, hits play, and blinks, taps, punches or sticks out a tongue along with the song while the score climbs and three stars fill at the end. Six games are open in two groups, trending songs and other songs; the fourth is a clapping game behind an unlock button, with an offer for adults. Bold cartoon look in yellow, coral, green and dark purple.">
+<meta name="claude:search" content="Nlswoom is a small games website of musical face and body challenges that play like videos. A visitor plays game 1 right on the page or picks a card from two groups, Trending songs and Viral body games, then blinks, claps, stomps or chews along while the score climbs and three stars fill at the end. One game opens after an offer for adults. Bold cartoon look in yellow, coral, green and dark purple.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap">
 <style>
 :root{color-scheme:light;--ink:#1B1424;--panel:#251C33;--white:#FFF9EF;--yellow:#FFC83D;--coral:#FF6B52;--green:#3DDC97;--blue:#58B7FF;--lilac:#B78BFF}
@@ -40,6 +40,8 @@ nav div a{color:inherit;font-weight:700;text-decoration:none;padding:12px;border
 .say{align-self:center;padding-block:24px 48px;display:grid;gap:22px;justify-items:start}
 h1{width:100%}h1 .logo{width:min(100%,560px)}.say p{font-size:clamp(20px,2.4vw,26px);font-weight:700;line-height:1.3;max-width:24ch}
 .say>div{display:flex;flex-wrap:wrap;gap:16px}
+.visit{display:grid;gap:8px}.visit strong{font-weight:700}.visit div{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.visit span{font-weight:900;margin-right:2px}.visit .btn{min-height:46px;padding:8px 14px;font-size:16px;border-width:3px;border-radius:14px;box-shadow:0 4px 0 var(--ink);gap:8px}.visit .btn svg{width:22px;height:22px}
+@media(max-width:480px){.visit span{flex:1 0 100%}footer .visit{width:100%}}
 @media(max-width:760px){.poster{grid-template-columns:minmax(0,1fr);gap:0}.say{padding-block:28px 0;gap:18px}#stage{max-width:520px;margin:auto}}
 </style>
 <header id="top"><div class="in">
@@ -47,7 +49,8 @@ h1{width:100%}h1 .logo{width:min(100%,560px)}.say p{font-size:clamp(20px,2.4vw,2
 <div class="poster"><div class="say">
 <h1 aria-label="Nlswoom"><svg class="logo" viewBox="-90 -820 5230 960" aria-hidden="true"><use href="#mark"/><g clip-path="url(#ey)"><g class="lid"><rect x="2700" y="-640" width="1450" height="680" fill="#D9653A"/><path d="M2700 0h1450" stroke="#1B1424" stroke-width="90"/></g></g></svg></h1>
 <p>Games you play with your face. Hit play, follow the beat, fill all three stars.</p>
-<div><button class="btn hot" data-play="zora"><svg viewBox="0 0 20 20"><path d="M4 1l14 9-14 9z"/></svg>Play game 1</button><a class="btn" href="#games">All games</a></div>
+<div><button class="btn hot" id="hero-play"><svg viewBox="0 0 20 20"><path d="M4 1l14 9-14 9z"/></svg>Play game 1</button><a class="btn" href="#games">All games</a></div>
+<section class="visit"><strong>Every new video becomes a new game here.</strong><div><span>Visit us</span><a class="btn" href="https://www.youtube.com/@factdough" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 4h16a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm5.500 4v8l7-4z"/></svg>YouTube</a><a class="btn" href="https://www.instagram.com/factdough" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8 3h8l2 3h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3zm4 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></svg>Instagram</a></div></section>
 </div><canvas id="stage" width="1200" height="1100" role="img" aria-label="The game character blinking, tapping a finger and wiggling toes as beat tiles fall"></canvas></div>
 </div></header>
 
@@ -86,11 +89,11 @@ h1{width:100%}h1 .logo{width:min(100%,560px)}.say p{font-size:clamp(20px,2.4vw,2
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 @media(max-width:480px){.grid{gap:12px}.info{padding:11px 12px 13px}.info h3{font-size:17px}.info .about{display:none}.row .btn{width:100%}.row{justify-content:center}.art i{width:29%}.art i.solo{width:23%}}
 </style>
-<main><section class="band" id="games"><div class="in"><div id="pick"><h2>Choose your songs</h2><div class="two">
+<main><section class="band" id="games"><div class="in"><div id="pick"><h2>Choose your games</h2><div class="two">
 <a class="door" href="#trending" style="background:var(--yellow)"><canvas id="door-trend" width="960" height="600" aria-hidden="true"></canvas><span><strong>Trending songs</strong><em id="n-trend"></em></span></a>
-<a class="door" href="#other" style="background:var(--coral)"><img src="games/burger-art.jpg" alt=""><span><strong>Other songs</strong><em id="n-more"></em></span></a></div></div>
-<div id="v-trend" hidden><div class="head"><a class="btn" href="#games">Back</a><h2>Trending songs</h2><a class="swap" href="#other">See other songs</a></div><div class="grid" id="trend"></div></div>
-<div id="v-more" hidden><div class="head"><a class="btn" href="#games">Back</a><h2>Other songs</h2><a class="swap" href="#trending">See trending songs</a></div><div class="grid" id="more"></div></div></div></section>
+<a class="door" href="#body" style="background:var(--coral)"><img src="games/12_grapes-art.jpg" alt=""><span><strong>Viral body games</strong><em id="n-more"></em></span></a></div></div>
+<div id="v-trend" hidden><div class="head"><a class="btn" href="#games">Back</a><h2>Trending songs</h2><a class="swap" href="#body">See viral body games</a></div><div class="grid" id="trend"></div></div>
+<div id="v-more" hidden><div class="head"><a class="btn" href="#games">Back</a><h2>Viral body games</h2><a class="swap" href="#trending">See trending songs</a></div><div class="grid" id="more"></div></div></div></section>
 
 <style>
 .ad{display:grid;justify-items:center;gap:4px;padding:0 16px 32px}.ad small{font-size:13px}.ad.dark{color:var(--white)}.ad div{width:300px;min-height:60px;border-radius:12px;overflow:hidden;background:#fff9ef;color:var(--ink);display:grid;place-items:center;font-weight:700}.ad[data-ad=banner] div{height:250px}.ad iframe{border:0;display:block;width:100%}
@@ -101,13 +104,21 @@ h1{width:100%}h1 .logo{width:min(100%,560px)}.say p{font-size:clamp(20px,2.4vw,2
 @media(max-width:760px){#mv{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}#how{grid-template-columns:minmax(0,1fr);gap:20px}}
 footer{background:var(--coral);font-weight:700}footer .in{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}footer .logo{width:200px}
 #legal{display:flex;gap:18px;align-items:center}#legal a,#legal button{font:inherit;color:inherit;background:none;border:0;padding:10px 0;text-decoration:underline;cursor:pointer}
-#ask{position:fixed;left:12px;right:12px;bottom:12px;z-index:5;max-width:640px;margin:auto;background:var(--white);border:5px solid var(--ink);border-radius:24px;padding:16px 18px;display:grid;gap:12px}#ask div{display:grid;grid-template-columns:1fr 1fr;gap:12px}#ask .btn{min-height:48px;box-shadow:none}#ask a{color:inherit;font-weight:700}footer{padding-block:34px!important}
+#ask{position:fixed;left:12px;right:12px;bottom:16px;z-index:9;max-width:560px;margin:auto;background:var(--yellow);border:6px solid var(--ink);border-radius:30px;padding:22px 20px;display:grid;gap:12px;text-align:center;box-shadow:0 0 0 200vmax #1b1424b3}#ask h2{font-size:32px}#ask div{display:grid;grid-template-columns:1fr 1fr;gap:14px}#ask .btn{min-height:58px;font-size:20px}#ask a{color:inherit;font-weight:700}@media(min-height:700px){#ask{bottom:12vh}}footer{padding-block:34px!important}
 </style>
 <aside class="ad dark" data-ad="banner" style="background:var(--ink)" aria-label="Ad"><small>Ad</small><div>300 x 250 banner</div></aside>
-<section class="band" id="moves"><div class="in"><h2>Six moves to learn</h2><div id="mv"></div>
+<style>
+#live{background:var(--blue)}#live .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(24px,6vw,90px);align-items:center;max-width:960px}
+#live .txt{display:grid;gap:14px;justify-items:start}#live p{font-size:19px;font-weight:700;max-width:30ch}#live .txt div{display:flex;flex-wrap:wrap;gap:12px}
+#spot{container-type:size;width:100%;aspect-ratio:9/16;box-shadow:0 0 0 6px var(--ink);border-radius:30px;overflow:hidden;background:var(--ink)}
+.inside #live{display:none}
+@media(max-width:760px){#live .in{grid-template-columns:minmax(0,1fr);justify-items:center}#live .txt{justify-items:center;text-align:center}#spot{max-width:380px}}
+</style>
+<section class="band" id="live"><div class="in"><div class="txt"><h2>Play game&nbsp;1 right&nbsp;here</h2><p>Can your eyes play this song? Blink, one finger, toes, then the wink.</p><div><button class="btn hot" id="live-pause">Play</button><button class="btn" id="live-redo">Restart</button></div></div><div id="spot"></div></div></section>
+<section class="band" id="moves"><div class="in"><h2>Six moves to learn</h2><p style="margin-top:10px;font-weight:700">For the games in Trending songs.</p><div id="mv"></div>
 <div id="how"><div><h3>Do the move</h3><p>A tile falls to the line. Blink, wink or punch when it lands.</p></div><div><h3>Watch the score climb</h3><p>It starts at 0. From level 1 it goes up with every move you make.</p></div><div><h3>Finish for three stars</h3><p>Reach the end of the song and all three stars fill up. Excellent!</p></div></div></div></section></main>
-<footer class="band"><div class="in"><svg class="logo" viewBox="-90 -820 5230 960" role="img" aria-label="Nlswoom"><use href="#mark"/></svg><span>Every new video becomes a new game here.</span><span id="legal"><a href="privacy.html">Privacy</a><button id="choices">Ad choices</button></span><a class="btn" href="#top">Back to top</a></div></footer>
-<aside id="ask" aria-label="Ad choice" hidden><p>Ads keep these games free. Can our ad partners use cookies to show and measure them? <a href="privacy.html">Privacy</a></p><div><button class="btn" id="no">Reject</button><button class="btn" id="yes">Accept</button></div></aside>
+<footer class="band"><div class="in"><svg class="logo" viewBox="-90 -820 5230 960" role="img" aria-label="Nlswoom"><use href="#mark"/></svg><section class="visit"><strong>Every new video becomes a new game here.</strong><div><span>Visit us</span><a class="btn" href="https://www.youtube.com/@factdough" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 4h16a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm5.500 4v8l7-4z"/></svg>YouTube</a><a class="btn" href="https://www.instagram.com/factdough" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8 3h8l2 3h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3zm4 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></svg>Instagram</a></div></section><span id="legal"><a href="privacy.html">Privacy</a><button id="choices">Ad choices</button></span><a class="btn" href="#top">Back to top</a></div></footer>
+<aside id="ask" aria-labelledby="askh" hidden><h2 id="askh">Can we show ads?</h2><p>Ads keep these games free. Our ad partners use cookies to show and measure them. <a href="privacy.html">Privacy</a></p><div><button class="btn" id="no">No</button><button class="btn" id="yes">Yes</button></div></aside>
 
 <style>
 dialog{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:var(--ink);color:var(--white)}
@@ -115,6 +126,8 @@ dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
 #scr{display:grid;place-items:center;min-height:0;container-type:size}
 #wrap{position:relative;width:min(100cqw,56.25cqh)}#play{touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none}
 #vid{display:block;width:100%;aspect-ratio:9/16;cursor:pointer;background:#FF9F43}
+#wrap iframe{display:block;border:0;width:100%;height:100%}#wrap.web{width:100%;height:100%}#wrap.web #end{inset:0;margin:auto;width:min(88%,420px);height:fit-content;max-height:96%;overflow:auto}
+#turn{position:absolute;left:0;right:0;bottom:14%;text-align:center;font-weight:700;pointer-events:none}@media(orientation:landscape){#turn{display:none}}
 #veil{position:absolute;inset:0;pointer-events:none;background:#1b14248c;display:grid;place-items:center;font-weight:900;font-size:22px}#veil svg{width:26%;padding:7%;background:#FFD84D;border:5px solid var(--ink);border-radius:50%;box-sizing:content-box;width:10%;fill:var(--ink)}
 #bar{display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 12px max(10px,env(safe-area-inset-bottom,0px))}
 #bar .btn{min-height:46px;padding:8px 16px;font-size:16px;box-shadow:none;border:0;border-radius:14px}
@@ -122,7 +135,7 @@ dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
 [hidden]{display:none!important}#end strong{font-size:clamp(38px,11cqw,62px);font-weight:900;line-height:1}#stars{display:flex;gap:6px}#stars svg{width:64px;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
 #end div:last-child{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}#end .btn{min-height:48px;padding:10px 18px;font-size:16px}
 </style>
-<dialog id="dlg" aria-label="Game"><div id="scr"><div id="wrap"><canvas id="play" width="1080" height="1920"></canvas><video id="vid" playsinline preload="none" hidden></video><div id="veil" hidden></div>
+<dialog id="dlg" aria-label="Game"><div id="scr"><div id="wrap"><canvas id="play" width="1080" height="1920"></canvas><video id="vid" playsinline preload="none" hidden></video><div id="turn" hidden>Turn your phone sideways for a bigger game</div><div id="veil" hidden></div>
 <div id="end" hidden><h3 id="eh"></h3><strong id="es"></strong><div id="stars"></div><p id="et"></p><div><button class="btn hot" id="again">Play again</button><button class="btn" id="next">Next game</button></div></div></div></div>
 <div id="bar"><button class="btn" id="quit">Exit</button><button class="btn" id="pause">Pause</button><button class="btn" id="redo">Restart</button></div></dialog>
 
@@ -152,7 +165,13 @@ const GAMES = [
   { id: 'mandala', title: 'Can you beat the speed?', about: 'Blink, finger, tongue, faster every level.', song: 'Funk Mandala' },
 ];
 const FOUR = { id: 'hands', title: "Your hands won't listen", about: 'Clap, thumb, pinky. Then they swap.', video: 'games/hands.mp4', score: 5, seconds: 41 };   // the locked game, a video file
-const MORE = [                                            // the "Other songs" section: video files, open to everyone
+const MORE = [                                            // "Viral body games", newest first. web = complete game file, video = video file
+  { id: '12_grapes', title: '12 grapes till midnight', about: 'Open, chew, puff your cheeks.', web: 'games/12_grapes.html', score: 4, seconds: 40 },
+  { id: 'feet_in_public', title: 'Feet in public', about: 'Stomp left, right, wiggle your toes.', web: 'games/feet_in_public.html', score: 4, seconds: 45 },
+  { id: 'wake_up', title: 'Wake up your whole body', about: '7 body parts before the bus comes.', web: 'games/wake_up.html', score: 7, time: '8 min 18', wide: true },
+  { id: 'teacher_is_looking', title: 'The teacher is looking', about: "Cheat with your eyes, don't get caught.", web: 'games/teacher_is_looking.html', score: 4, seconds: 38 },
+  { id: 'who_is_lying', title: 'Who is lying?', about: 'Left, right, chin up.', web: 'games/who_is_lying.html', score: 4, seconds: 34 },
+  { id: 'who_farted', title: 'Who farted?', about: 'Pinch your nose, point, hands up.', web: 'games/who_farted.html', score: 4, seconds: 34 },
   { id: 'burger', title: 'His hand is out of control', about: 'Blink, tap a finger, open wide.', video: 'games/burger.mp4', score: 4, seconds: 24 },
   { id: 'red', title: "Don't move on red", about: 'Clap, thumb, pinky. Freeze on red.', video: 'games/red.mp4', score: 4, seconds: 29, endTop: '12%' },
   { id: 'cake', title: 'Who ate the cake?', about: 'Shrug left, right, then both.', video: 'games/cake.mp4', score: 4, seconds: 33 },
@@ -166,13 +185,13 @@ const fmt = n => n.toLocaleString('en-US'), PLAY = '<svg viewBox="0 0 20 20"><pa
 
 // cards
 const card = (v, n) => { const C = NLS.charts[v.id], levels = v.score || (C.starts ? C.starts.length - 1 : 4), icon = !MORE.includes(v);
-  return `<article class="card"><button class="art" data-play="${v.id}" aria-label="Play ${v.title}">${v.video ? `<img src="games/${v.id}-art.jpg" alt="">` : `<canvas id="art-${v.id}" width="960" height="600"></canvas>`}<b>Game ${n}</b><i class="${icon ? '' : 'solo'}">${icon ? `<img src="games/${v.id}.jpg" alt="">` : ''}<span>${PLAY}</span></i></button>
-<div class="info"><div><h3>${v.title}</h3><p class="about">${v.about}</p><p>${v.song ? v.song + ', ' : ''}${v.seconds || Math.round(C.duration)} seconds, ${levels} levels</p></div><div class="row"><button class="btn hot" data-play="${v.id}">${PLAY}Play</button><span class="best" id="best-${v.id}"></span></div></div></article>`; };
+  return `<article class="card"><button class="art" data-play="${v.id}" aria-label="Play ${v.title}">${v.video || v.web ? `<img src="games/${v.id}-art.jpg" alt="" loading="lazy">` : `<canvas id="art-${v.id}" width="960" height="600"></canvas>`}<b>Game ${n}</b><i class="${icon ? '' : 'solo'}">${icon ? `<img src="games/${v.id}.jpg" alt="">` : ''}<span>${PLAY}</span></i></button>
+<div class="info"><div><h3>${v.title}</h3><p class="about">${v.about}</p><p>${v.song ? v.song + ', ' : ''}${v.time || (v.seconds || Math.round(C.duration)) + ' seconds'}, ${levels} levels</p></div><div class="row"><button class="btn hot" data-play="${v.id}">${PLAY}Play</button><span class="best" id="best-${v.id}"></span></div></div></article>`; };
 $('n-trend').textContent = GAMES.length + 1 + ' games'; $('n-more').textContent = MORE.length + ' games';
 const showBest = () => ALL.forEach(v => { if (!$('best-' + v.id)) return; const d = done.get(v.id); $('best-' + v.id).innerHTML = (d ? 'Excellent' : '') + `<span role="img" aria-label="${d ? 3 : 0} of 3 stars">${stars(d ? 3 : 0, '#4A3D5E')}</span>`; });
 const LOCK = '<svg viewBox="0 0 54 62"><path d="M14 28V18a13 13 0 0 1 26 0v10" fill="none" stroke="#FFF9EF" stroke-width="7"/><rect x="4" y="26" width="46" height="34" rx="10" fill="#FFD84D"/><path d="M27 38v10" stroke="#1B1424" stroke-width="7" stroke-linecap="round"/></svg>';
 $('trend').innerHTML = GAMES.map((v, i) => card(v, i + 1)).join('') + '<div id="four"></div>';
-$('more').innerHTML = MORE.map((v, i) => card(v, i + 5)).join('') + `<div class="lock"><canvas id="lock-0" width="480" height="400"></canvas>${LOCK}<h3>Game ${MORE.length + 5}</h3><p>Coming next</p></div>`;
+$('more').innerHTML = MORE.map((v, i) => card(v, i + 1)).join('') + `<div class="lock"><canvas id="lock-0" width="480" height="400"></canvas>${LOCK}<h3>New game</h3><p>Coming next</p></div>`;
 let open4 = false; try { open4 = !SITE.test && !!localStorage.getItem('nls-game4'); } catch {}
 function drawFour() {
   $('four').innerHTML = open4 ? card(FOUR, 4)
@@ -204,7 +223,7 @@ live.forEach(([cv, f]) => { f(.62); io.observe(cv); });
 scene($('lock-0'), 'zora', [300, 960, 480, 400], { at: .62 })(0);
 
 // move icons
-const MOVES = [['Blink', 'Games 1, 2, 3, 5', 'zora', 'eyes', 'eyes', '#FFD84D'], ['Wink', 'Game 1, level 4', 'zora', 'winkL', 'eyes', '#FFD84D'], ['Finger', 'Games 1, 3, 5', 'zora', 'finger', 'finger', '#4CC9F0'], ['Toes', 'Game 1', 'zora', 'toes', 'toes', '#FF6FAE'], ['Punch', 'Game 2', 'hero', 'toes', 'toes', '#4CC9F0'], ['Tongue', 'Games 2 and 3', 'hero', 'finger', 'finger', '#FF6FAE']];
+const MOVES = [['Blink', 'Games 1, 2 and 3', 'zora', 'eyes', 'eyes', '#FFD84D'], ['Wink', 'Game 1, level 4', 'zora', 'winkL', 'eyes', '#FFD84D'], ['Finger', 'Games 1 and 3', 'zora', 'finger', 'finger', '#4CC9F0'], ['Toes', 'Game 1', 'zora', 'toes', 'toes', '#FF6FAE'], ['Punch', 'Game 2', 'hero', 'toes', 'toes', '#4CC9F0'], ['Tongue', 'Games 2 and 3', 'hero', 'finger', 'finger', '#FF6FAE']];
 $('mv').innerHTML = MOVES.map((m, i) => `<div><canvas id="mv-${i}" width="300" height="300" aria-hidden="true"></canvas>${m[0]}<small>${m[1]}</small></div>`).join('');
 MOVES.forEach((m, i) => { const e = makeEngine($('mv-' + i), NLS.charts[m[2]], { alpha: true }); e.rr(8, 22, 284, 270, 66); e.paint(e.INK, 0); e.rr(12, 12, 276, 256, 60); e.paint(m[5], 12); e.icon(m[3], 150, m[3] === 'eyes' || m[3] === 'winkL' ? 146 : 140, m[3] === 'eyes' ? 1.25 : 1.7); });
 
@@ -222,22 +241,24 @@ const ADS = { banner: ['ad.html', 250] };
 // Adsterra Social Bar: loads once, only when ads are allowed
 let popOn = false;
 const showPop = on => { if (!on || popOn || SITE.test || !SITE.adsReady || !SITE.popUrl) return; popOn = true; const s = document.createElement('script'); s.dataset.cfasync = 'false'; s.src = SITE.popUrl; document.body.append(s); };
-const showAds = on => document.querySelectorAll('.ad').forEach(a => { const [src, h] = ADS[a.dataset.ad]; if (SITE.test) return; a.hidden = !on || !SITE.adsReady; a.lastElementChild.innerHTML = a.hidden ? '' : `<iframe src="${src}" title="Ad" height="${h}" scrolling="no"></iframe>`; });
+const showAds = on => { $('choices').textContent = 'Ad choices (' + (on ? 'on' : 'off') + ')'; document.querySelectorAll('.ad').forEach(a => { const [src, h] = ADS[a.dataset.ad]; if (SITE.test) return; a.hidden = !on || !SITE.adsReady; a.lastElementChild.innerHTML = a.hidden ? '' : `<iframe src="${src}" title="Ad" height="${h}" scrolling="no"></iframe>`; }); };
 // Europe is asked before any ad loads. Elsewhere ads load, and "Ad choices" in the footer turns them off
 const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '', askFirst = !zone || /^(Europe|Arctic)\/|^Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)|^Asia\/(Nicosia|Famagusta)/.test(zone);
 let choice = null; try { choice = localStorage.getItem('nls-ads'); } catch {}
 const choose = c => { choice = c; try { localStorage.setItem('nls-ads', c); } catch {} if (c === 'no' && popOn) return location.reload(); $('ask').hidden = true; showAds(c === 'yes'); showPop(c === 'yes'); };
-$('yes').onclick = () => choose('yes'); $('no').onclick = () => choose('no'); $('choices').onclick = () => { $('ask').hidden = false; $('no').focus(); };
+$('yes').onclick = () => choose('yes'); $('no').onclick = () => choose('no'); $('choices').onclick = () => { $('ask').hidden = false; };
 { const on = choice ? choice === 'yes' : !askFirst; showAds(on); showPop(on); } $('ask').hidden = SITE.test || !!choice || !askFirst;
 addEventListener('message', e => { if (e.origin !== location.origin || !e.data?.nlsAd) return; const a = document.querySelector(`.ad[data-ad="${e.data.nlsAd}"]`); if (!a) return; a.hidden = !e.data.h; const f = a.querySelector('iframe'); if (f && e.data.h) f.height = Math.min(e.data.h, 900); });
 
 // ---------- player ----------
 const cv = $('play'), vid = $('vid'), veil = $('veil'), dlg = $('dlg'), bufs = {}, TOP = 10000;
 
+const wrap = $('wrap'), spot = $('spot'), label = s => { $('pause').textContent = G.web && s !== 'Play' ? 'Pause / play' : s; $('live-pause').textContent = here ? s : 'Play'; };
+let here = true, web = null, drawn = '';                    // here = the player sits on the page, not in the window
 let ctx, G, C, E, src = null, startAt = 0, pos = 0, state = 'idle', run = 0;
 const now = () => src ? Math.max(0, Math.min(C.duration - .02, ctx.currentTime - startAt - (ctx.outputLatency || ctx.baseLatency || 0))) : pos;
-const fresh = () => { pos = 0; if (G.video) vid.currentTime = 0; $('end').hidden = true; };
-function stop() { vid.pause(); if (src) { src.onended = null; src.stop(); src = null; } }
+const fresh = () => { pos = 0; if (G.video) vid.currentTime = 0; $('end').hidden = true; $('turn').hidden = !G.wide; };
+function stop() { vid.pause(); if (web) { web.remove(); web = null; } if (src) { src.onended = null; src.stop(); src = null; } }
 function loadSong(id) {
   return bufs[id] ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = `games/${id}-song.js`; s.onload = ok; s.onerror = no; document.head.append(s); })
     .then(() => ctx.decodeAudioData(Uint8Array.from(atob(NLS.audio[id]), c => c.charCodeAt(0)).buffer))
@@ -245,30 +266,37 @@ function loadSong(id) {
 }
 async function start() {                                   // always called from a tap, so the sound is allowed
   const me = ++run; state = 'loading'; 
-  if (G.video) { try { await vid.play(); if (me === run) state = 'on'; } catch { if (me === run) state = vid.error ? 'error' : 'paused'; } $('pause').textContent = state === 'on' ? 'Pause' : 'Play'; return; }
+  if (G.web) {                                             // a complete game file: loaded only now, removed when the player closes
+    web = document.createElement('iframe'); web.allow = 'autoplay'; web.title = G.title; web.src = G.web + '#play';
+    web.onload = () => { if (me === run) { state = 'on'; label('Pause'); web.focus(); } }; wrap.prepend(web); return;
+  }
+  if (G.video) { try { await vid.play(); if (me === run) state = 'on'; } catch { if (me === run) state = vid.error ? 'error' : 'paused'; } label(state === 'on' ? 'Pause' : 'Play'); return; }
   try {
     ctx ||= new AudioContext(); const wake = ctx.resume(), buf = await loadSong(G.id); await wake;
     if (me !== run) return;
     src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
     startAt = ctx.currentTime + .05 - pos; src.start(ctx.currentTime + .05, pos); src.onended = finish; state = 'on';
   } catch { if (me === run) state = 'error'; }
-  $('pause').textContent = state === 'on' ? 'Pause' : 'Play';
+  label(state === 'on' ? 'Pause' : 'Play');
 }
-function pause() { if (state !== 'on') return; if (!G.video) pos = now(); stop(); state = 'paused'; $('pause').textContent = 'Play'; }
-function open(id) {
-  stop(); G = ALL.find(v => v.id === id); cv.hidden = !!G.video; vid.hidden = !G.video;
-  if (G.video) { if (vid.getAttribute('src') !== G.video) vid.src = G.video; $('end').style.top = G.endTop || ''; } else { veil.hidden = true; $('end').style.top = ''; C = NLS.charts[id]; E = makeEngine(cv, C); }
+function pause() { if (state !== 'on' || G.web) return; if (!G.video) pos = now(); stop(); state = 'paused'; label('Play'); }
+function setup(id, onPage) {
+  run++; stop(); G = ALL.find(v => v.id === id); here = onPage; drawn = ''; (here ? spot : $('scr')).append(wrap);
+  const file = G.video || G.web; wrap.classList.toggle('web', !!G.web); $('turn').hidden = !G.wide; cv.hidden = !!file; vid.hidden = !G.video; veil.hidden = true; veil.dataset.s = ''; $('end').style.top = G.endTop || '';
+  if (G.video && vid.getAttribute('src') !== G.video) vid.src = G.video;
+  if (!file) { C = NLS.charts[id]; E = makeEngine(cv, C); }
   fresh();
-  if (!dlg.open) dlg.showModal(); $('pause').focus(); start();
 }
-function close() { run++; stop(); state = 'idle'; if (dlg.open) dlg.close(); showBest(); }
+function open(id) { setup(id, false); if (!dlg.open) dlg.showModal(); $('pause').focus(); start(); }
+function park() { setup(GAMES[0].id, true); state = 'paused'; label('Play'); frame(); }      // game 1 waits in its place on the page
+function close() { if (dlg.open) dlg.close(); park(); showBest(); }
 const nextGame = () => ALL.slice(ALL.indexOf(G) + 1).find(v => v !== FOUR || open4);     // skips game 4 while it is locked
 function finish() {
-  src = null; if (!G.video) pos = C.duration - .02; state = 'end'; $('pause').textContent = 'Play';
-  done.set(G.id);                                          // finishing the song always gives the full score and all stars
-  $('eh').textContent = G.video ? `Score ${G.score} / ${G.score}` : E.FAST ? `Score ${C.passes.length} / ${C.passes.length}` : 'Score ' + fmt(TOP); $('es').textContent = 'Excellent!';
-  $('stars').innerHTML = stars(3); $('et').textContent = 'You finished every level.';
-  $('next').hidden = !nextGame(); $('end').hidden = false; $('again').focus();
+  src = null; if (!G.video) pos = C.duration - .02; state = 'end'; label('Play');
+  done.set(G.id); showBest();                                          // finishing the song always gives the full score and all stars
+  $('eh').textContent = G.video || G.web ? `Score ${G.score} / ${G.score}` : E.FAST ? `Score ${C.passes.length} / ${C.passes.length}` : 'Score ' + fmt(TOP); $('es').textContent = 'Excellent!';
+  $('turn').hidden = true; $('stars').innerHTML = stars(3); $('et').textContent = 'You finished every level.';
+  $('next').hidden = !nextGame(); $('end').hidden = false; $('again').focus({ preventScroll: true });
 }
 // games without their own score board: stays at 0 in the intro, then climbs with every move from level 1
 function scoreBar(t) {
@@ -277,7 +305,8 @@ function scoreBar(t) {
   rr(230, 74, 620, 116, 58); paint(INK, 0); text('SCORE', 372, 134, 50, WHITE); text(fmt(n), 660, 134, 82 * (1 + pop * .12), '#FFD84D', 330);
 }
 function frame() {
-  if (G.video) { const s = state === 'on' || state === 'end' ? '' : state; if (veil.dataset.s !== s) { veil.dataset.s = s; veil.hidden = !s; veil.innerHTML = s === 'paused' ? PLAY : s === 'error' ? 'The video did not load' : 'Loading the video'; } return; }
+  const key = G.id + state + pos; if (here && state !== 'on' && state !== 'loading' && key === drawn) return; drawn = key;      // nothing moves: do not draw again
+  if (G.video || G.web) { const s = state === 'on' || state === 'end' ? '' : state; if (veil.dataset.s !== s) { veil.dataset.s = s; veil.hidden = !s; veil.innerHTML = s === 'paused' ? PLAY : s === 'error' ? 'The video did not load' : 'Loading the game'; } return; }
   const t = now(), g = E.g, { text, paint, INK } = E;
   E.draw(t);
   if (!E.FAST) scoreBar(t);
@@ -287,24 +316,28 @@ function frame() {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-play]'); if (b) open(b.dataset.play); });
 cv.addEventListener('click', () => toggle()); vid.addEventListener('click', () => toggle()); vid.addEventListener('ended', () => dlg.open && G.video && finish());
-const redo = () => { stop(); fresh(); start(); }, toggle = () => state === 'on' ? pause() : state === 'end' ? redo() : state !== 'loading' && start();
+addEventListener('message', e => { if (web && e.source === web.contentWindow && e.origin === location.origin && e.data?.nlsGame === 'ended') finish(); });
+new IntersectionObserver(([x]) => { if (x.isIntersecting) seen.add(spot); else { seen.delete(spot); if (here) pause(); } }).observe(spot);      // out of sight: pause
+const redo = () => { stop(); fresh(); start(); }, toggle = () => state === 'on' ? (G.web ? web.contentDocument.getElementById('c')?.click() : pause()) : state === 'end' ? redo() : state !== 'loading' && start();
 $('pause').onclick = toggle; $('redo').onclick = $('again').onclick = redo; $('quit').onclick = close;
+$('live-pause').onclick = toggle; $('live-redo').onclick = redo;
+$('hero-play').onclick = () => { $('live').scrollIntoView({ block: 'center' }); if (state === 'end') redo(); else if (state !== 'on' && state !== 'loading') start(); };
 $('next').onclick = () => open(nextGame().id);
 dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
 document.addEventListener('visibilitychange', () => document.hidden && pause());
 addEventListener('keydown', e => { if (!dlg.open || e.repeat) return;
   if (e.code === 'Space' && state !== 'end') { e.preventDefault(); toggle(); } });
 addEventListener('keyup', e => { if (dlg.open && e.code === 'Space' && state !== 'end') e.preventDefault(); });
-// two sections, each with its own address: #trending and #other. Anything else is the home page
+// two sections, each with its own address: #trending and #body (#other is the old one and still works). Anything else is the home page
 function route() {
-  const h = location.hash, on = h === '#trending' ? 'v-trend' : h === '#other' ? 'v-more' : 'pick';
-  if (dlg.open) close();
+  const h = location.hash, on = h === '#trending' ? 'v-trend' : h === '#body' || h === '#other' ? 'v-more' : 'pick';
+  if (dlg.open) close(); else pause();
   ['pick', 'v-trend', 'v-more'].forEach(i => { $(i).hidden = i !== on; });
   document.body.classList.toggle('inside', on !== 'pick');
   if (on !== 'pick') scrollTo({ top: 0, behavior: 'instant' });
   else if (h.length > 1) $(h.slice(1))?.scrollIntoView({ behavior: 'instant' });
 }
-addEventListener('hashchange', route); route();
-(function loop(ms) { if (dlg.open) frame(); else if (!still) for (const [c, f] of live) if (seen.has(c)) f(ms / 1000); requestAnimationFrame(loop); })(0);
+addEventListener('hashchange', route); park(); route();
+(function loop(ms) { if (dlg.open || seen.has(spot)) frame(); if (!dlg.open && !still) for (const [c, f] of live) if (seen.has(c)) f(ms / 1000); requestAnimationFrame(loop); })(0);
 }
 </script></body></html>
