@@ -1,349 +1,92 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nlswoom games</title>
-<link rel="icon" href="favicon.ico?v=3" sizes="32x32">
-<link rel="icon" href="eyes-icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="eyes-apple-180.png">
-<meta name="description" content="Musical games you play with your face and hands. Hit play, follow the beat, fill all three stars.">
-<meta name="claude:search" content="Nlswoom is a small games website of musical face and body challenges that play like videos. A visitor plays game 1 right on the page or picks a card from two groups, Trending songs and Viral body games, then blinks, claps, stomps or chews along while the score climbs and three stars fill at the end. One game opens after an offer for adults. Bold cartoon look in yellow, coral, green and dark purple.">
+<title>Nlswoom: free games you play with your face</title>
+<meta name="description" content="Blink, chew, stomp and pinch your nose to the beat. Free funny face and body games. One tap and you play, no app needed.">
+<link rel="canonical" href="https://www.nlswoom.site/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Nlswoom"><meta property="og:title" content="Free games you play with your face"><meta property="og:description" content="Blink, chew, stomp and pinch your nose to the beat. Free funny face and body games. One tap and you play, no app needed."><meta property="og:url" content="https://www.nlswoom.site/">
+<meta property="og:image" content="https://www.nlswoom.site/games/share/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
+<link rel="icon" href="/eyes-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/eyes-apple-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap">
-<style>
-:root{color-scheme:light;--ink:#1B1424;--panel:#251C33;--white:#FFF9EF;--yellow:#FFC83D;--coral:#FF6B52;--green:#3DDC97;--blue:#58B7FF;--lilac:#B78BFF}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--yellow);color:var(--ink);font:500 17px/1.5 Rubik,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:900;line-height:1.05;text-wrap:balance}h2{font-size:clamp(32px,5vw,48px)}
-.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
-canvas{display:block;width:100%}
-.btn{font:900 18px/1 Rubik,"Segoe UI",sans-serif;color:var(--ink);background:var(--white);border:4px solid var(--ink);border-radius:18px;min-height:54px;padding:12px 24px;box-shadow:0 6px 0 var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--ink)}.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
-.btn.hot{background:var(--coral)}.btn svg{width:18px;height:18px;fill:currentColor}
-:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
-.logo{display:block;overflow:visible}.logo .lid{transform-box:fill-box;transform-origin:top;transform:scaleY(0);animation:blink 4.7s infinite}
-@keyframes blink{0%,90%,94%,98%,100%{transform:scaleY(0)}92%,96%{transform:scaleY(1)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style></head><body>
-
+<link rel="stylesheet" href="/site.css?v=e0ee293c">
+<script defer src="/config.js?v=e0ee293c"></script>
+<script defer src="/engine.js?v=e0ee293c"></script>
+<script defer src="/games/zora.js"></script>
+<script defer src="/games/hero.js"></script>
+<script defer src="/games/mandala.js"></script>
+<script defer src="/games-list.js?v=e0ee293c"></script>
+<script defer src="/app.js?v=e0ee293c"></script>
+</head><body data-game="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <g id="mark"><g transform="scale(1,-1)" stroke-linejoin="round"><g transform="translate(0,-62)" fill="#1B1424" stroke="#1B1424" stroke-width="150"><path transform="translate(0)" d="M40 29V643Q40 668 98 689Q155 710 228 710Q254 710 267 708Q301 703 315 665L411 407H415V643Q415 668 472 689Q529 710 602 710Q665 710 682 686Q694 669 694 655V29Q694 16 632 8Q571 0 498 0Q424 0 417 19L324 265H319V29Q319 16 258 8Q196 0 135 0Q74 0 57 7Q40 14 40 29Z"/><path transform="translate(748)" d="M305 734V24Q305 13 248 6Q191 0 130 0Q70 0 52 6Q35 11 35 24V716Q35 738 92 759Q148 780 213 780Q305 780 305 734Z"/><path transform="translate(1102)" d="M307 -9Q141 -9 64 23Q25 40 25 56Q25 97 49 152Q73 207 91 207Q101 207 158 185Q216 163 256 163Q295 163 308 168Q320 173 320 188Q320 202 300 210Q280 219 250 222Q220 225 186 234Q151 243 121 257Q91 271 71 304Q51 336 51 374Q51 411 53 430Q55 448 70 482Q84 515 110 536Q137 557 192 574Q248 591 317 591Q386 591 432 586Q479 582 506 575Q532 568 549 559Q578 544 578 526Q578 487 550 436Q522 385 506 385Q489 385 434 402Q379 420 353 420Q311 420 311 396Q311 381 340 374Q368 366 408 358Q448 350 488 336Q529 321 558 283Q586 245 586 187Q586 -9 307 -9Z"/><path transform="translate(1727)" d="M794 24Q781 0 658 0Q536 0 531 24L497 206H483L451 24Q448 0 276 0Q228 0 212 6Q197 11 191 24Q5 481 5 505Q5 529 78 554Q150 580 217 580Q303 580 306 534L340 260H352L364 481Q365 506 415 525Q465 544 516 544Q567 544 592 532Q618 519 619 501L630 260H641L674 517Q677 541 742 560Q806 580 855 580Q904 580 932 566Q978 544 978 514Q978 511 888 270Q797 29 794 24Z"/><path transform="translate(4122)" d="M946 330V24Q946 13 890 6Q833 0 772 0Q712 0 694 6Q676 11 676 24V301Q676 444 647 444Q640 444 633 438Q626 432 626 417V24Q626 13 570 6Q513 0 452 0Q391 0 374 6Q356 11 356 24V301Q356 412 342 434Q335 444 324 444Q305 444 305 417V24Q305 13 248 6Q191 0 130 0Q70 0 52 6Q35 11 35 24V517Q35 538 92 559Q150 580 214 580Q278 580 286 543L295 499H302Q331 556 398 580Q426 589 470 589Q558 589 598 499Q611 529 663 559Q715 589 778 589Q877 589 912 528Q946 466 946 330Z"/></g><g fill="#1B1424" stroke="#1B1424" stroke-width="130"><path transform="translate(0)" d="M40 29V643Q40 668 98 689Q155 710 228 710Q254 710 267 708Q301 703 315 665L411 407H415V643Q415 668 472 689Q529 710 602 710Q665 710 682 686Q694 669 694 655V29Q694 16 632 8Q571 0 498 0Q424 0 417 19L324 265H319V29Q319 16 258 8Q196 0 135 0Q74 0 57 7Q40 14 40 29Z"/><path transform="translate(748)" d="M305 734V24Q305 13 248 6Q191 0 130 0Q70 0 52 6Q35 11 35 24V716Q35 738 92 759Q148 780 213 780Q305 780 305 734Z"/><path transform="translate(1102)" d="M307 -9Q141 -9 64 23Q25 40 25 56Q25 97 49 152Q73 207 91 207Q101 207 158 185Q216 163 256 163Q295 163 308 168Q320 173 320 188Q320 202 300 210Q280 219 250 222Q220 225 186 234Q151 243 121 257Q91 271 71 304Q51 336 51 374Q51 411 53 430Q55 448 70 482Q84 515 110 536Q137 557 192 574Q248 591 317 591Q386 591 432 586Q479 582 506 575Q532 568 549 559Q578 544 578 526Q578 487 550 436Q522 385 506 385Q489 385 434 402Q379 420 353 420Q311 420 311 396Q311 381 340 374Q368 366 408 358Q448 350 488 336Q529 321 558 283Q586 245 586 187Q586 -9 307 -9Z"/><path transform="translate(1727)" d="M794 24Q781 0 658 0Q536 0 531 24L497 206H483L451 24Q448 0 276 0Q228 0 212 6Q197 11 191 24Q5 481 5 505Q5 529 78 554Q150 580 217 580Q303 580 306 534L340 260H352L364 481Q365 506 415 525Q465 544 516 544Q567 544 592 532Q618 519 619 501L630 260H641L674 517Q677 541 742 560Q806 580 855 580Q904 580 932 566Q978 544 978 514Q978 511 888 270Q797 29 794 24Z"/><path transform="translate(4122)" d="M946 330V24Q946 13 890 6Q833 0 772 0Q712 0 694 6Q676 11 676 24V301Q676 444 647 444Q640 444 633 438Q626 432 626 417V24Q626 13 570 6Q513 0 452 0Q391 0 374 6Q356 11 356 24V301Q356 412 342 434Q335 444 324 444Q305 444 305 417V24Q305 13 248 6Q191 0 130 0Q70 0 52 6Q35 11 35 24V517Q35 538 92 559Q150 580 214 580Q278 580 286 543L295 499H302Q331 556 398 580Q426 589 470 589Q558 589 598 499Q611 529 663 559Q715 589 778 589Q877 589 912 528Q946 466 946 330Z"/></g><g fill="#FF6B52"><path transform="translate(0)" d="M40 29V643Q40 668 98 689Q155 710 228 710Q254 710 267 708Q301 703 315 665L411 407H415V643Q415 668 472 689Q529 710 602 710Q665 710 682 686Q694 669 694 655V29Q694 16 632 8Q571 0 498 0Q424 0 417 19L324 265H319V29Q319 16 258 8Q196 0 135 0Q74 0 57 7Q40 14 40 29Z"/><path transform="translate(748)" d="M305 734V24Q305 13 248 6Q191 0 130 0Q70 0 52 6Q35 11 35 24V716Q35 738 92 759Q148 780 213 780Q305 780 305 734Z"/><path transform="translate(1102)" d="M307 -9Q141 -9 64 23Q25 40 25 56Q25 97 49 152Q73 207 91 207Q101 207 158 185Q216 163 256 163Q295 163 308 168Q320 173 320 188Q320 202 300 210Q280 219 250 222Q220 225 186 234Q151 243 121 257Q91 271 71 304Q51 336 51 374Q51 411 53 430Q55 448 70 482Q84 515 110 536Q137 557 192 574Q248 591 317 591Q386 591 432 586Q479 582 506 575Q532 568 549 559Q578 544 578 526Q578 487 550 436Q522 385 506 385Q489 385 434 402Q379 420 353 420Q311 420 311 396Q311 381 340 374Q368 366 408 358Q448 350 488 336Q529 321 558 283Q586 245 586 187Q586 -9 307 -9Z"/><path transform="translate(1727)" d="M794 24Q781 0 658 0Q536 0 531 24L497 206H483L451 24Q448 0 276 0Q228 0 212 6Q197 11 191 24Q5 481 5 505Q5 529 78 554Q150 580 217 580Q303 580 306 534L340 260H352L364 481Q365 506 415 525Q465 544 516 544Q567 544 592 532Q618 519 619 501L630 260H641L674 517Q677 541 742 560Q806 580 855 580Q904 580 932 566Q978 544 978 514Q978 511 888 270Q797 29 794 24Z"/><path transform="translate(4122)" d="M946 330V24Q946 13 890 6Q833 0 772 0Q712 0 694 6Q676 11 676 24V301Q676 444 647 444Q640 444 633 438Q626 432 626 417V24Q626 13 570 6Q513 0 452 0Q391 0 374 6Q356 11 356 24V301Q356 412 342 434Q335 444 324 444Q305 444 305 417V24Q305 13 248 6Q191 0 130 0Q70 0 52 6Q35 11 35 24V517Q35 538 92 559Q150 580 214 580Q278 580 286 543L295 499H302Q331 556 398 580Q426 589 470 589Q558 589 598 499Q611 529 663 559Q715 589 778 589Q877 589 912 528Q946 466 946 330Z"/></g></g>
 <g stroke="#1B1424" stroke-width="66"><ellipse cx="3066" cy="-226" rx="335" ry="345" fill="#1B1424"/><ellipse cx="3765" cy="-226" rx="335" ry="345" fill="#1B1424"/><ellipse cx="3066" cy="-288" rx="335" ry="345" fill="#FFF9EF"/><ellipse cx="3765" cy="-288" rx="335" ry="345" fill="#FFF9EF"/></g>
 <g fill="#1B1424"><circle cx="3126" cy="-270" r="165"/><circle cx="3705" cy="-270" r="165"/></g><g fill="#FFF9EF"><circle cx="3186" cy="-335" r="54"/><circle cx="3765" cy="-335" r="54"/></g></g>
 <clipPath id="ey"><ellipse cx="3066" cy="-288" rx="303" ry="313"/><ellipse cx="3765" cy="-288" rx="303" ry="313"/></clipPath>
 </defs></svg>
-
-<style>
-#top{padding:20px max(5vw,16px) 0;overflow-x:clip}
-nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
-nav .logo{width:clamp(130px,20vw,190px)}.bar{display:flex;gap:4px;align-items:center;position:relative}
-#lines{width:50px;height:48px;display:grid;place-items:center;background:var(--white);border:3px solid var(--ink);border-radius:14px;padding:0;cursor:pointer;box-shadow:0 4px 0 var(--ink)}#lines svg{width:26px;stroke:var(--ink);stroke-width:3.600;stroke-linecap:round}
-#menu{position:absolute;right:0;top:62px;z-index:8;width:210px;background:var(--white);border:4px solid var(--ink);border-radius:22px;padding:10px;box-shadow:0 6px 0 var(--ink);display:grid}#menu strong{font-weight:900;padding:12px 12px 4px;margin-top:6px;border-top:3px solid var(--ink)}#menu a{display:flex;align-items:center;gap:10px;min-height:46px}#menu svg{width:24px;height:24px;fill:currentColor}
-nav div a{color:inherit;font-weight:700;text-decoration:none;padding:12px;border-radius:12px}nav div a:hover{background:#1b142418}
-.poster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:3vw;align-items:end}
-.say{align-self:center;padding-block:24px 48px;display:grid;gap:22px;justify-items:start}
-h1{width:100%}h1 .logo{width:min(100%,560px)}.say p{font-size:clamp(20px,2.4vw,26px);font-weight:700;line-height:1.3;max-width:24ch}
-.say>div{display:flex;flex-wrap:wrap;gap:16px}
-.visit{display:grid;gap:8px}.visit strong{font-weight:700}.visit div{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.visit span{font-weight:900;margin-right:2px}.visit .btn{min-height:46px;padding:8px 14px;font-size:16px;border-width:3px;border-radius:14px;box-shadow:0 4px 0 var(--ink);gap:8px}.visit .btn svg{width:22px;height:22px}
-@media(max-width:480px){.visit span{flex:1 0 100%}footer .visit{width:100%}}
-@media(max-width:760px){.poster{grid-template-columns:minmax(0,1fr);gap:0}.say{padding-block:28px 0;gap:18px}#stage{max-width:520px;margin:auto}}
-</style>
 <header id="top"><div class="in">
-<nav><a href="#top" aria-label="Nlswoom, home"><svg class="logo" viewBox="-90 -820 5230 960" aria-hidden="true"><use href="#mark"/></svg></a><div class="bar"><a href="#games">Games</a><button id="lines" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h24M4 12.700h24M4 19.300h24M4 26h24"/></svg></button><div id="menu" hidden><a href="#moves">Moves</a><strong>Visit us</strong><a href="https://www.youtube.com/@factdough/shorts" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 4h16a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm5.500 4v8l7-4z"/></svg>YouTube</a><a href="https://www.instagram.com/factdough" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8 3h8l2 3h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3zm4 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></svg>Instagram</a></div></div></nav>
-<div class="poster"><div class="say">
-<h1 aria-label="Nlswoom"><svg class="logo" viewBox="-90 -820 5230 960" aria-hidden="true"><use href="#mark"/><g clip-path="url(#ey)"><g class="lid"><rect x="2700" y="-640" width="1450" height="680" fill="#D9653A"/><path d="M2700 0h1450" stroke="#1B1424" stroke-width="90"/></g></g></svg></h1>
-<p>Games you play with your face. Hit play, follow the beat, fill all three stars.</p>
-<div><button class="btn hot" id="hero-play"><svg viewBox="0 0 20 20"><path d="M4 1l14 9-14 9z"/></svg>Play game 1</button><a class="btn" href="#games">All games</a></div>
-</div><canvas id="stage" width="1200" height="1100" role="img" aria-label="The game character blinking, tapping a finger and wiggling toes as beat tiles fall"></canvas></div>
+<nav><a href="/" aria-label="Nlswoom, home"><svg class="logo" viewBox="-90 -820 5230 960" aria-hidden="true"><use href="#mark"/></svg></a><div class="bar"><a href="#all">Games</a><button id="lines" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h24M4 12.700h24M4 19.300h24M4 26h24"/></svg></button><div id="menu" hidden><a href="#moves">Moves</a><strong>Visit us</strong><a href="https://www.youtube.com/@factdough/shorts" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 4h16a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm5.500 4v8l7-4z"/></svg>YouTube</a><a href="https://www.instagram.com/factdough" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8 3h8l2 3h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3zm4 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></svg>Instagram</a></div></div></nav>
+<div class="poster"><div class="say"><h1 aria-label="Nlswoom"><svg class="logo" viewBox="-90 -820 5230 960" aria-hidden="true"><use href="#mark"/><g clip-path="url(#ey)"><g class="lid"><rect x="2700" y="-640" width="1450" height="680" fill="#D9653A"/><path d="M2700 0h1450" stroke="#1B1424" stroke-width="90"/></g></g></svg></h1><p>Games you play with your face. Tap play. Look silly. Win stars.</p>
+<div class="go"><button class="btn hot now" data-play="who_is_lying" data-from="hero"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg>PLAY NOW</button><small>Who is lying? 34 seconds. No app needed.</small></div><span class="chip" data-streak></span></div>
+<canvas id="stage" width="1200" height="1100" role="img" aria-label="The game character blinking, tapping a finger and wiggling toes as beat tiles fall"></canvas></div>
 </div></header>
+<main>
+<section class="band dark" id="trendnow"><div class="in"><h2>Trending now</h2><div class="grid"><article class="card"><button class="art" data-play="who_is_lying" aria-label="Play Who is lying?"><img src="/games/thumb/who_is_lying.webp" alt="" width="600" height="375"><i class="solo"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg></span></i></button>
+<div class="info"><div><h3><a href="/who-is-lying/" data-play="who_is_lying">Who is lying?</a></h3><p class="about">Left, right, chin up.</p><p>34 seconds</p></div><div class="row"><button class="btn hot" data-play="who_is_lying"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg>Play</button><span class="best" data-best="who_is_lying"></span></div></div></article>
+<article class="card"><button class="art" data-play="who_farted" aria-label="Play Who farted?"><img src="/games/thumb/who_farted.webp" alt="" width="600" height="375"><i class="solo"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg></span></i></button>
+<div class="info"><div><h3><a href="/who-farted/" data-play="who_farted">Who farted?</a></h3><p class="about">Pinch your nose, point, hands up.</p><p>34 seconds</p></div><div class="row"><button class="btn hot" data-play="who_farted"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg>Play</button><span class="best" data-best="who_farted"></span></div></div></article>
+<article class="card"><button class="art" data-play="12_grapes" aria-label="Play 12 grapes till midnight"><img src="/games/thumb/12_grapes.webp" alt="" width="600" height="375"><i class="solo"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg></span></i></button>
+<div class="info"><div><h3><a href="/12-grapes/" data-play="12_grapes">12 grapes till midnight</a></h3><p class="about">Open, chew, puff your cheeks.</p><p>40 seconds</p></div><div class="row"><button class="btn hot" data-play="12_grapes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg>Play</button><span class="best" data-best="12_grapes"></span></div></div></article>
+<article class="card"><button class="art" data-play="feet_in_public" aria-label="Play Feet in public"><img src="/games/thumb/feet_in_public.webp" alt="" width="600" height="375"><i class="solo"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg></span></i></button>
+<div class="info"><div><h3><a href="/feet-in-public/" data-play="feet_in_public">Feet in public</a></h3><p class="about">Stomp left, right, wiggle your toes.</p><p>45 seconds</p></div><div class="row"><button class="btn hot" data-play="feet_in_public"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg>Play</button><span class="best" data-best="feet_in_public"></span></div></div></article></div></div></section>
+<section class="band" id="case"><div class="in"><article class="case big" data-secret="home"><div class="who"><svg viewBox="0 0 200 190" aria-hidden="true"><g fill="none" stroke="#0B0711" stroke-width="9" stroke-linecap="round"><path d="M99 44C92 24 80 16 66 18M101 44c6-20 20-28 38-22"/></g><g fill="#0B0711"><path d="M22 190c0-42 34-58 78-58s78 16 78 58z"/><ellipse cx="42" cy="92" rx="11" ry="17"/><ellipse cx="158" cy="92" rx="11" ry="17"/><circle cx="100" cy="92" r="55"/></g><g fill="#FFF9EF"><ellipse cx="80" cy="88" rx="12" ry="7"/><ellipse cx="120" cy="88" rx="12" ry="7"/></g><g fill="#0B0711"><circle cx="85" cy="88" r="5"/><circle cx="125" cy="88" r="5"/></g></svg><img src="/games/thumb/secret_liar.webp" alt="" width="600" height="375" loading="lazy" hidden><svg class="lock" viewBox="0 0 54 62" aria-hidden="true"><path d="M14 28V18a13 13 0 0 1 26 0v10" fill="none" stroke="#FFF9EF" stroke-width="7"/><rect x="4" y="26" width="46" height="34" rx="10" fill="#FFD84D"/><path d="M27 38v10" stroke="#1B1424" stroke-width="7" stroke-linecap="round"/></svg></div>
+<div class="say2"><span class="stamp">TOP SECRET</span><h2>One liar is still hiding...</h2><div class="line" aria-hidden="true"><svg viewBox="0 0 600 60" preserveAspectRatio="none"><path d="M0 30h40l8-6 8 12 8-26 10 42 8-28 8 6h50l7-8 7 16 9-34 10 46 8-26 7 6h112M300 30h40l8-6 8 12 8-26 10 42 8-28 8 6h50l7-8 7 16 9-34 10 46 8-26 7 6h112"/></svg></div><button class="btn hot" data-case="home">Open the secret case</button><p class="marks"></p></div></article></div></section>
+<section class="band" id="daily"><div class="in"><button class="shot" id="day-shot" aria-label="Play the game of the day"><img id="day-img" src="/games/thumb/who_farted.webp" alt="" width="600" height="375" loading="lazy"></button><div class="txt"><h2>Game of the day</h2><p id="day-title">Who farted?</p><p id="day-about">A new one every day.</p><button class="btn hot" id="day-play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg>Play today's game</button><span class="chip" data-streak></span></div></div></section>
+<section class="band dark" id="all"><div class="in"><h2 id="body">Viral body games</h2><div class="grid"><article class="card"><button class="art" data-play="12_grapes" aria-label="Play 12 grapes till midnight"><img src="/games/thumb/12_grapes.webp" alt="" width="600" height="375" loading="lazy"><b>Game 1</b><i class="solo"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg></span></i></button>
+<div class="info"><div><h3><a href="/12-grapes/" data-play="12_grapes">12 grapes till midnight</a></h3><p class="about">Open, chew, puff your cheeks.</p><p>40 seconds</p></div><div class="row"><button class="btn hot" data-play="12_grapes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg>Play</button><span class="best" data-best="12_grapes"></span></div></div></article>
+<article class="card"><button class="art" data-play="feet_in_public" aria-label="Play Feet in public"><img src="/games/thumb/feet_in_public.webp" alt="" width="600" height="375" loading="lazy"><b>Game 2</b><i class="solo"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg></span></i></button>
+<div class="info"><div><h3><a href="/feet-in-public/" data-play="feet_in_public">Feet in public</a></h3><p class="about">Stomp left, right, wiggle your toes.</p><p>45 seconds</p></div><div class="row"><button class="btn hot" data-play="feet_in_public"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg>Play</button><span class="best" data-best="feet_in_public"></span></div></div></article>
+<article class="card"><button class="art" data-play="wake_up" aria-label="Play Wake up your whole body"><img src="/games/thumb/wake_up.webp" alt="" width="600" height="375" loading="lazy"><b>Game 3</b><i class="solo"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg></span></i></button>
+<div class="info"><div><h3><a href="/wake-up/" data-play="wake_up">Wake up your whole body</a></h3><p class="about">7 body parts before the bus comes.</p><p>8 min 18</p></div><div class="row"><button class="btn hot" data-play="wake_up"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg>Play</button><span class="best" data-best="wake_up"></span></div></div></article>
+<article class="card"><button class="art" data-play="teacher_is_looking" aria-label="Play The teacher is looking"><img src="/games/thumb/teacher_is_looking.webp" alt="" width="600" height="375" loading="lazy"><b>Game 4</b><i class="solo"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg></span></i></button>
+<div class="info"><div><h3><a href="/teacher-is-looking/" data-play="teacher_is_looking">The teacher is looking</a></h3><p class="about">Cheat with your eyes, don't get caught.</p><p>38 seconds</p></div><div class="row"><button class="btn hot" data-play="teacher_is_looking"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg>Play</button><span class="best" data-best="teacher_is_looking"></span></div></div></article>
+<article class="card"><button class="art" data-play="who_is_lying" aria-label="Play Who is lying?"><img src="/games/thumb/who_is_lying.webp" alt="" width="600" height="375" loading="lazy"><b>Game 5</b><i class="solo"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg></span></i></button>
+<div class="info"><div><h3><a href="/who-is-lying/" data-play="who_is_lying">Who is lying?</a></h3><p class="about">Left, right, chin up.</p><p>34 seconds</p></div><div class="row"><button class="btn hot" data-play="who_is_lying"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg>Play</button><span class="best" data-best="who_is_lying"></span></div></div></article>
+<article class="card"><button class="art" data-play="who_farted" aria-label="Play Who farted?"><img src="/games/thumb/who_farted.webp" alt="" width="600" height="375" loading="lazy"><b>Game 6</b><i class="solo"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg></span></i></button>
+<div class="info"><div><h3><a href="/who-farted/" data-play="who_farted">Who farted?</a></h3><p class="about">Pinch your nose, point, hands up.</p><p>34 seconds</p></div><div class="row"><button class="btn hot" data-play="who_farted"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg>Play</button><span class="best" data-best="who_farted"></span></div></div></article>
+<article class="card"><button class="art" data-play="burger" aria-label="Play His hand is out of control"><img src="/games/thumb/burger.webp" alt="" width="600" height="375" loading="lazy"><b>Game 7</b><i class="solo"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg></span></i></button>
+<div class="info"><div><h3><a href="/burger-hand/" data-play="burger">His hand is out of control</a></h3><p class="about">Blink, tap a finger, open wide.</p><p>24 seconds</p></div><div class="row"><button class="btn hot" data-play="burger"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg>Play</button><span class="best" data-best="burger"></span></div></div></article>
+<article class="card"><button class="art" data-play="red" aria-label="Play Don't move on red"><img src="/games/thumb/red.webp" alt="" width="600" height="375" loading="lazy"><b>Game 8</b><i class="solo"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg></span></i></button>
+<div class="info"><div><h3><a href="/dont-move-on-red/" data-play="red">Don't move on red</a></h3><p class="about">Clap, thumb, pinky. Freeze on red.</p><p>29 seconds</p></div><div class="row"><button class="btn hot" data-play="red"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg>Play</button><span class="best" data-best="red"></span></div></div></article>
+<article class="card"><button class="art" data-play="cake" aria-label="Play Who ate the cake?"><img src="/games/thumb/cake.webp" alt="" width="600" height="375" loading="lazy"><b>Game 9</b><i class="solo"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg></span></i></button>
+<div class="info"><div><h3><a href="/who-ate-the-cake/" data-play="cake">Who ate the cake?</a></h3><p class="about">Shrug left, right, then both.</p><p>33 seconds</p></div><div class="row"><button class="btn hot" data-play="cake"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg>Play</button><span class="best" data-best="cake"></span></div></div></article>
+<article class="case small" data-secret="list"><div class="who"><svg viewBox="0 0 200 190" aria-hidden="true"><g fill="none" stroke="#0B0711" stroke-width="9" stroke-linecap="round"><path d="M99 44C92 24 80 16 66 18M101 44c6-20 20-28 38-22"/></g><g fill="#0B0711"><path d="M22 190c0-42 34-58 78-58s78 16 78 58z"/><ellipse cx="42" cy="92" rx="11" ry="17"/><ellipse cx="158" cy="92" rx="11" ry="17"/><circle cx="100" cy="92" r="55"/></g><g fill="#FFF9EF"><ellipse cx="80" cy="88" rx="12" ry="7"/><ellipse cx="120" cy="88" rx="12" ry="7"/></g><g fill="#0B0711"><circle cx="85" cy="88" r="5"/><circle cx="125" cy="88" r="5"/></g></svg><img src="/games/thumb/secret_liar.webp" alt="" width="600" height="375" loading="lazy" hidden><svg class="lock" viewBox="0 0 54 62" aria-hidden="true"><path d="M14 28V18a13 13 0 0 1 26 0v10" fill="none" stroke="#FFF9EF" stroke-width="7"/><rect x="4" y="26" width="46" height="34" rx="10" fill="#FFD84D"/><path d="M27 38v10" stroke="#1B1424" stroke-width="7" stroke-linecap="round"/></svg></div>
+<div class="say2"><span class="stamp">TOP SECRET</span><h2>One liar is still hiding...</h2><div class="line" aria-hidden="true"><svg viewBox="0 0 600 60" preserveAspectRatio="none"><path d="M0 30h40l8-6 8 12 8-26 10 42 8-28 8 6h50l7-8 7 16 9-34 10 46 8-26 7 6h112M300 30h40l8-6 8 12 8-26 10 42 8-28 8 6h50l7-8 7 16 9-34 10 46 8-26 7 6h112"/></svg></div><button class="btn hot" data-case="list">Open the secret case</button><p class="marks"></p></div></article></div><h2 id="trending">Trending songs</h2><div class="grid"><article class="card"><button class="art" data-play="zora" aria-label="Play Can your eyes play this song?"><img src="/games/thumb/zora.webp" alt="" width="600" height="375" loading="lazy"><b>Game 1</b><i class=""><img src="/games/zora.jpg" alt="" loading="lazy"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg></span></i></button>
+<div class="info"><div><h3><a href="/eyes-song/" data-play="zora">Can your eyes play this song?</a></h3><p class="about">Blink, one finger, toes, then the wink.</p><p>Montagem Zora, 45 seconds</p></div><div class="row"><button class="btn hot" data-play="zora"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg>Play</button><span class="best" data-best="zora"></span></div></div></article>
+<article class="card"><button class="art" data-play="hero" aria-label="Play Can your tongue play this song?"><img src="/games/thumb/hero.webp" alt="" width="600" height="375" loading="lazy"><b>Game 2</b><i class=""><img src="/games/hero.jpg" alt="" loading="lazy"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg></span></i></button>
+<div class="info"><div><h3><a href="/tongue-song/" data-play="hero">Can your tongue play this song?</a></h3><p class="about">Blink, tongue, fist, then swap them.</p><p>Hero Funk, 41 seconds</p></div><div class="row"><button class="btn hot" data-play="hero"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg>Play</button><span class="best" data-best="hero"></span></div></div></article>
+<article class="card"><button class="art" data-play="mandala" aria-label="Play Can you beat the speed?"><img src="/games/thumb/mandala.webp" alt="" width="600" height="375" loading="lazy"><b>Game 3</b><i class=""><img src="/games/mandala.jpg" alt="" loading="lazy"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg></span></i></button>
+<div class="info"><div><h3><a href="/beat-the-speed/" data-play="mandala">Can you beat the speed?</a></h3><p class="about">Blink, finger, tongue, faster every level.</p><p>Funk Mandala, 48 seconds</p></div><div class="row"><button class="btn hot" data-play="mandala"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg>Play</button><span class="best" data-best="mandala"></span></div></div></article>
+<article class="card"><button class="art" data-play="hands" aria-label="Play Your hands won't listen"><img src="/games/thumb/hands.webp" alt="" width="600" height="375" loading="lazy"><b>Game 4</b><i class="solo"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg></span></i></button>
+<div class="info"><div><h3><a href="/your-hands-wont-listen/" data-play="hands">Your hands won't listen</a></h3><p class="about">Clap, thumb, pinky. Then they swap.</p><p>41 seconds</p></div><div class="row"><button class="btn hot" data-play="hands"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg>Play</button><span class="best" data-best="hands"></span></div></div></article></div></div></section>
+<section class="band" id="live"><div class="in"><div class="txt"><h2>Play this one right&nbsp;here</h2><p>Can your eyes play this song? Blink, one finger, toes, then the wink.</p><div><button class="btn hot" id="live-pause">Play</button><button class="btn" id="live-redo">Restart</button></div></div><div id="spot"></div></div></section>
+<aside class="ad" id="homead" aria-label="Ad" hidden><small>Ad</small><div></div></aside>
+<section class="band" id="moves"><div class="in"><h2>Six moves to learn</h2><p style="margin-top:10px;font-weight:700">For the Trending songs games.</p><div id="mv"></div>
+<div id="how"><div><h3>Do the move</h3><p>A tile falls to the line. Blink, wink or punch when it lands.</p></div><div><h3>Watch the score climb</h3><p>It starts at 0. From level 1 it goes up with every move you make.</p></div><div><h3>Finish for three stars</h3><p>Reach the end of the song and all three stars fill up. Excellent!</p></div></div></div></section>
+</main>
+<footer class="band"><div class="in"><svg class="logo" viewBox="-90 -820 5230 960" role="img" aria-label="Nlswoom"><use href="#mark"/></svg><section class="visit"><strong>Every new video becomes a new game here.</strong><div><span>Visit us</span><a class="btn" href="https://www.youtube.com/@factdough/shorts" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 4h16a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm5.500 4v8l7-4z"/></svg>YouTube</a><a class="btn" href="https://www.instagram.com/factdough" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8 3h8l2 3h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3zm4 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></svg>Instagram</a></div></section><span id="legal"><a href="/privacy.html">Privacy</a><button id="choices">Ad choices</button></span><a class="btn" href="#top">Back to top</a></div></footer>
+<aside id="ask" aria-labelledby="askh" hidden><h2 id="askh">Can we show ads?</h2><p>Ads keep these games free. <span id="why">Our ad partners use cookies to show and measure them.</span> <a href="/privacy.html">Privacy</a></p><div><button class="btn" id="no">No</button><button class="btn" id="yes">Yes</button></div></aside>
 
-<style>
-#games{background:var(--ink);color:var(--white)}
-#games .btn{border-color:var(--white);box-shadow:none}
-#games h2{font-size:clamp(28px,4vw,40px)}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:22px}
-.door{color:var(--ink);text-decoration:none;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;transition:translate .15s}.door:hover{translate:0 -4px}
-.door canvas,.door img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover}.door span{padding:clamp(12px,2vw,22px);display:grid;gap:4px}
-.door strong{font-weight:900;font-size:clamp(21px,3.6vw,38px);line-height:1.05}.door em{font-style:normal;font-weight:700;font-size:clamp(15px,1.6vw,18px)}
-.head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}.head h2{flex:1 1 auto}#games .head .btn{min-height:46px;padding:8px 18px;font-size:16px;border-color:var(--ink)}
-.swap{color:var(--white);font-weight:700;padding:10px 0}
-.inside .poster,.inside #moves{display:none}.inside #top{padding-bottom:16px}.inside #games{padding-top:28px;min-height:60vh}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:20px}#four{display:grid}
-.card,.gate,.lock{background:var(--panel);border-radius:22px;overflow:hidden}
-.card{display:flex;flex-direction:column}
-.art{border:0;padding:0;display:block;width:100%;position:relative;cursor:pointer;font:inherit;color:var(--ink);background:none}
-.art>img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover}
-.art i{position:absolute;right:4%;top:6%;width:25%;aspect-ratio:1;transition:scale .15s}
-.art:hover i{scale:1.07}.art i img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid var(--ink);box-shadow:0 0 0 3px var(--white)}
-.art i span{position:absolute;right:-6%;bottom:-6%;width:46%;aspect-ratio:1;border-radius:50%;background:#FFD84D;border:3px solid var(--ink);display:grid;place-items:center}
-.art i.solo{width:19%}.art i.solo span{inset:0;width:100%}
-.art i svg{width:44%;margin-left:8%;fill:var(--ink)}
-.art b{position:absolute;left:10px;top:10px;background:var(--ink);color:var(--white);border-radius:99px;padding:3px 11px;font-size:13px}
-.info{padding:14px 16px 16px;display:grid;gap:12px;flex:1;align-content:space-between}
-.info h3{font-size:19px;line-height:1.12;margin-bottom:5px}.info p{color:#D9CFE6;font-size:14px;line-height:1.35}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-#games .row .btn{min-height:44px;padding:8px 16px;font-size:16px;border-width:3px;border-radius:14px}.row .btn svg{width:14px;height:14px}
-.best{font-weight:900;font-size:14px;color:#FFD84D;display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}.best span{display:flex}.best svg{width:20px}
-.gate,.lock{position:relative;isolation:isolate;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;padding:18px 10px;min-height:220px}
-.gate::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#1b142473,#1b142473),url(games/hands-cover.jpg) center/cover}
-.gate svg,.lock svg{width:44px}.gate h3,.lock h3{font-size:24px}.gate p{font-weight:700;font-size:15px;line-height:1.25}.lock p{color:#C6BAD6;font-size:15px}
-#games .gate .btn{font-size:18px;min-height:52px;padding:10px 24px;border-color:var(--ink);box-shadow:0 5px 0 var(--ink);margin-top:4px}
-.lock canvas{position:absolute;inset:0;height:100%;object-fit:cover;z-index:-1;filter:brightness(0);opacity:.5}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
-@media(max-width:480px){.grid{gap:12px}.info{padding:11px 12px 13px}.info h3{font-size:17px}.info .about{display:none}.row .btn{width:100%}.row{justify-content:center}.art i{width:29%}.art i.solo{width:23%}}
-</style>
-<main><section class="band" id="games"><div class="in"><div id="pick"><h2>Choose your games</h2><div class="two">
-<a class="door" href="#trending" style="background:var(--yellow)"><canvas id="door-trend" width="960" height="600" aria-hidden="true"></canvas><span><strong>Trending songs</strong><em id="n-trend"></em></span></a>
-<a class="door" href="#body" style="background:var(--coral)"><img src="games/12_grapes-art.jpg" alt=""><span><strong>Viral body games</strong><em id="n-more"></em></span></a></div></div>
-<div id="v-trend" hidden><div class="head"><a class="btn" href="#games">Back</a><h2>Trending songs</h2><a class="swap" href="#body">See viral body games</a></div><div class="grid" id="trend"></div></div>
-<div id="v-more" hidden><div class="head"><a class="btn" href="#games">Back</a><h2>Viral body games</h2><a class="swap" href="#trending">See trending songs</a></div><div class="grid" id="more"></div></div></div></section>
+<dialog id="dlg" aria-label="Game"><div id="scr"><div id="wrap"><canvas id="play" width="1080" height="1920"></canvas><video id="vid" playsinline preload="none" hidden></video><div id="turn" hidden>Turn your phone sideways for a bigger game</div><div id="veil" hidden></div></div></div>
+<div id="bar"><button class="btn" id="quit">Exit</button><button class="btn" id="pause">Pause</button><button class="btn" id="redo">Restart</button></div>
+<div id="end" hidden><div class="box"><button class="btn x" id="leave">Exit</button><span id="en"></span><strong id="es"></strong><div id="stars"></div><h2 id="et"></h2><p id="eb"></p>
+<div class="acts"><button class="btn hot" id="next"><span>Next game<small id="nn"></small></span></button><button class="btn" id="dare">Challenge a friend</button><button class="btn" id="again">Play again</button></div>
+<span class="chip" data-streak></span><div id="endcase" style="width:100%"></div><aside class="ad" id="endad" aria-label="Ad" hidden><small>Ad</small><div></div></aside></div></div></dialog>
 
-<style>
-.ad{display:grid;justify-items:center;gap:4px;padding:0 16px 32px}.ad small{font-size:13px}.ad.dark{color:var(--white)}.ad div{width:300px;min-height:60px;border-radius:12px;overflow:hidden;background:#fff9ef;color:var(--ink);display:grid;place-items:center;font-weight:700}.ad[data-ad=banner] div{height:250px}.ad iframe{border:0;display:block;width:100%}
-#moves{background:var(--green)}
-#mv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:32px}
-#mv div{text-align:center;font-weight:900;font-size:20px}#mv canvas{margin-bottom:10px}#mv small{display:block;font:500 15px/1.35 Rubik,sans-serif}
-#how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px;border-top:5px solid var(--ink);padding-top:28px}#how h3{font-size:24px;margin-bottom:6px}
-@media(max-width:760px){#mv{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}#how{grid-template-columns:minmax(0,1fr);gap:20px}}
-footer{background:var(--coral);font-weight:700}footer .in{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}footer .logo{width:200px}
-#legal{display:flex;gap:18px;align-items:center}#legal a,#legal button{font:inherit;color:inherit;background:none;border:0;padding:10px 0;text-decoration:underline;cursor:pointer}
-#ask{position:fixed;left:12px;right:12px;bottom:16px;z-index:9;max-width:560px;margin:auto;background:var(--yellow);border:6px solid var(--ink);border-radius:30px;padding:22px 20px;display:grid;gap:12px;text-align:center;box-shadow:0 0 0 200vmax #1b1424b3}#ask h2{font-size:32px}#ask div{display:grid;grid-template-columns:1fr 1fr;gap:14px}#ask .btn{min-height:58px;font-size:20px}#ask a{color:inherit;font-weight:700}@media(min-height:700px){#ask{bottom:12vh}}footer{padding-block:34px!important}
-</style>
-<aside class="ad dark" data-ad="banner" style="background:var(--ink)" aria-label="Ad"><small>Ad</small><div>300 x 250 banner</div></aside>
-<style>
-#live{background:var(--blue)}#live .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(24px,6vw,90px);align-items:center;max-width:960px}
-#live .txt{display:grid;gap:14px;justify-items:start}#live p{font-size:19px;font-weight:700;max-width:30ch}#live .txt div{display:flex;flex-wrap:wrap;gap:12px}
-#spot{container-type:size;width:100%;aspect-ratio:9/16;box-shadow:0 0 0 6px var(--ink);border-radius:30px;overflow:hidden;background:var(--ink)}
-.inside #live{display:none}
-@media(max-width:760px){#live .in{grid-template-columns:minmax(0,1fr);justify-items:center}#live .txt{justify-items:center;text-align:center}#spot{max-width:380px}}
-</style>
-<section class="band" id="live"><div class="in"><div class="txt"><h2>Play game&nbsp;1 right&nbsp;here</h2><p>Can your eyes play this song? Blink, one finger, toes, then the wink.</p><div><button class="btn hot" id="live-pause">Play</button><button class="btn" id="live-redo">Restart</button></div></div><div id="spot"></div></div></section>
-<section class="band" id="moves"><div class="in"><h2>Six moves to learn</h2><p style="margin-top:10px;font-weight:700">For the games in Trending songs.</p><div id="mv"></div>
-<div id="how"><div><h3>Do the move</h3><p>A tile falls to the line. Blink, wink or punch when it lands.</p></div><div><h3>Watch the score climb</h3><p>It starts at 0. From level 1 it goes up with every move you make.</p></div><div><h3>Finish for three stars</h3><p>Reach the end of the song and all three stars fill up. Excellent!</p></div></div></div></section></main>
-<footer class="band"><div class="in"><svg class="logo" viewBox="-90 -820 5230 960" role="img" aria-label="Nlswoom"><use href="#mark"/></svg><section class="visit"><strong>Every new video becomes a new game here.</strong><div><span>Visit us</span><a class="btn" href="https://www.youtube.com/@factdough/shorts" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 4h16a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm5.500 4v8l7-4z"/></svg>YouTube</a><a class="btn" href="https://www.instagram.com/factdough" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8 3h8l2 3h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3zm4 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></svg>Instagram</a></div></section><span id="legal"><a href="privacy.html">Privacy</a><button id="choices">Ad choices</button></span><a class="btn" href="#top">Back to top</a></div></footer>
-<aside id="ask" aria-labelledby="askh" hidden><h2 id="askh">Can we show ads?</h2><p>Ads keep these games free. Our ad partners use cookies to show and measure them. <a href="privacy.html">Privacy</a></p><div><button class="btn" id="no">No</button><button class="btn" id="yes">Yes</button></div></aside>
-
-<style>
-dialog{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:var(--ink);color:var(--white)}
-dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
-#scr{display:grid;place-items:center;min-height:0;container-type:size}
-#wrap{position:relative;width:min(100cqw,56.25cqh)}#play{touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none}
-#vid{display:block;width:100%;aspect-ratio:9/16;cursor:pointer;background:#FF9F43}
-#wrap iframe{display:block;border:0;width:100%;height:100%}#wrap.web{width:100%;height:100%}#wrap.web #end{inset:0;margin:auto;width:min(88%,420px);height:fit-content;max-height:96%;overflow:auto}
-#turn{position:absolute;left:0;right:0;bottom:14%;text-align:center;font-weight:700;pointer-events:none}@media(orientation:landscape){#turn{display:none}}
-#veil{position:absolute;inset:0;pointer-events:none;background:#1b14248c;display:grid;place-items:center;font-weight:900;font-size:22px}#veil svg{width:26%;padding:7%;background:#FFD84D;border:5px solid var(--ink);border-radius:50%;box-sizing:content-box;width:10%;fill:var(--ink)}
-#bar{display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 12px max(10px,env(safe-area-inset-bottom,0px))}
-#bar .btn{min-height:46px;padding:8px 16px;font-size:16px;box-shadow:none;border:0;border-radius:14px}
-#end{position:absolute;left:7%;right:7%;top:27%;background:var(--white);color:var(--ink);border:6px solid var(--ink);border-radius:30px;padding:22px 18px;text-align:center;display:grid;gap:12px;justify-items:center}
-[hidden]{display:none!important}#end strong{font-size:clamp(38px,11cqw,62px);font-weight:900;line-height:1}#stars{display:flex;gap:6px}#stars svg{width:64px;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
-#end div:last-child{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}#end .btn{min-height:48px;padding:10px 18px;font-size:16px}
-</style>
-<dialog id="dlg" aria-label="Game"><div id="scr"><div id="wrap"><canvas id="play" width="1080" height="1920"></canvas><video id="vid" playsinline preload="none" hidden></video><div id="turn" hidden>Turn your phone sideways for a bigger game</div><div id="veil" hidden></div>
-<div id="end" hidden><h3 id="eh"></h3><strong id="es"></strong><div id="stars"></div><p id="et"></p><div><button class="btn hot" id="again">Play again</button><button class="btn" id="next">Next game</button></div></div></div></div>
-<div id="bar"><button class="btn" id="quit">Exit</button><button class="btn" id="pause">Pause</button><button class="btn" id="redo">Restart</button></div></dialog>
-
-<style>
-#gate{position:fixed;inset:0;margin:auto;width:min(94vw,560px);height:fit-content;max-height:94dvh;overflow:auto;background:var(--white);color:var(--ink);border:6px solid var(--ink);border-radius:32px;padding:26px 22px;text-align:center}
-#gate[open]{display:block}#gate::backdrop{background:#1b1424d9}#gate h2{font-size:32px;margin-bottom:8px}#gate section{display:grid;gap:14px;margin-top:20px;justify-items:center}
-#slot{width:100%;min-height:170px;border:4px dashed #1b142466;border-radius:20px;display:grid;place-items:center;font-weight:700}
-#gate label{display:flex;gap:12px;align-items:center;min-height:44px;text-align:left}#gate input{width:26px;height:26px;flex:none;accent-color:var(--coral)}
-#gate .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}#test{font-size:15px;margin-top:18px}
-</style>
-<dialog id="gate" aria-labelledby="gh"><h2 id="gh">Unlock game 4</h2><p id="gp">Finish one short offer and the game opens.</p>
-<section id="offer"><div id="slot">The offer goes here</div><label><input type="checkbox" id="adult">I am 18 or older</label><button class="btn hot" id="go" disabled>Go to the offer</button><p style="font-size:15px">Offer companies may use cookies. <a href="privacy.html" style="color:inherit">Privacy</a></p></section>
-<section id="won" hidden><button class="btn hot" id="now">Play game 4</button></section>
-<section><button class="btn" id="shut">Close</button></section><p id="test">Test mode: the offer spot is empty, so the button opens the game.</p></dialog>
-
-<script src="config.js"></script>
-<script src="engine.js"></script>
-<script src="games/zora.js"></script>
-<script src="games/hero.js"></script>
-<script src="games/mandala.js"></script>
-<script>
-{
-// ---------- the games. To add one: put its chart and song in games/, add a line here ----------
-const GAMES = [
-  { id: 'zora', title: 'Can your eyes play this song?', about: 'Blink, one finger, toes, then the wink.', song: 'Montagem Zora' },
-  { id: 'hero', title: 'Can your tongue play this song?', about: 'Blink, tongue, fist, then swap them.', song: 'Hero Funk' },
-  { id: 'mandala', title: 'Can you beat the speed?', about: 'Blink, finger, tongue, faster every level.', song: 'Funk Mandala' },
-];
-const FOUR = { id: 'hands', title: "Your hands won't listen", about: 'Clap, thumb, pinky. Then they swap.', video: 'games/hands.mp4', score: 5, seconds: 41 };   // the locked game, a video file
-const MORE = [                                            // "Viral body games", newest first. web = complete game file, video = video file
-  { id: '12_grapes', title: '12 grapes till midnight', about: 'Open, chew, puff your cheeks.', web: 'games/12_grapes.html', score: 4, seconds: 40 },
-  { id: 'feet_in_public', title: 'Feet in public', about: 'Stomp left, right, wiggle your toes.', web: 'games/feet_in_public.html', score: 4, seconds: 45 },
-  { id: 'wake_up', title: 'Wake up your whole body', about: '7 body parts before the bus comes.', web: 'games/wake_up.html', score: 7, time: '8 min 18', wide: true },
-  { id: 'teacher_is_looking', title: 'The teacher is looking', about: "Cheat with your eyes, don't get caught.", web: 'games/teacher_is_looking.html', score: 4, seconds: 38 },
-  { id: 'who_is_lying', title: 'Who is lying?', about: 'Left, right, chin up.', web: 'games/who_is_lying.html', score: 4, seconds: 34 },
-  { id: 'who_farted', title: 'Who farted?', about: 'Pinch your nose, point, hands up.', web: 'games/who_farted.html', score: 4, seconds: 34 },
-  { id: 'burger', title: 'His hand is out of control', about: 'Blink, tap a finger, open wide.', video: 'games/burger.mp4', score: 4, seconds: 24 },
-  { id: 'red', title: "Don't move on red", about: 'Clap, thumb, pinky. Freeze on red.', video: 'games/red.mp4', score: 4, seconds: 29, endTop: '12%' },
-  { id: 'cake', title: 'Who ate the cake?', about: 'Shrug left, right, then both.', video: 'games/cake.mp4', score: 4, seconds: 33 },
-];
-const ALL = [...GAMES, FOUR, ...MORE];
-// ----------------------------------------------------------------------------------------------
-const $ = i => document.getElementById(i), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const done = { get: id => { try { return !!localStorage.getItem('nls-done-' + id) || +localStorage.getItem('nls-best-' + id) > 0; } catch { return false; } }, set: id => { try { localStorage.setItem('nls-done-' + id, 1); } catch {} } };
-const stars = (n, off) => [1, 2, 3].map(i => `<svg viewBox="0 0 24 24" fill="${i <= n ? '#FFC83D' : off}"><path d="M12 2l3 6.6 7 .8-5.200 4.800 1.400 7L12 17.700 5.800 21.200l1.400-7L2 9.400l7-.8z"/></svg>`).join('');
-const fmt = n => n.toLocaleString('en-US'), PLAY = '<svg viewBox="0 0 20 20"><path d="M3 1l15 9-15 9z"/></svg>';
-
-// cards
-const card = (v, n) => { const C = NLS.charts[v.id], levels = v.score || (C.starts ? C.starts.length - 1 : 4), icon = !MORE.includes(v);
-  return `<article class="card"><button class="art" data-play="${v.id}" aria-label="Play ${v.title}">${v.video || v.web ? `<img src="games/${v.id}-art.jpg" alt="" loading="lazy">` : `<canvas id="art-${v.id}" width="960" height="600"></canvas>`}<b>Game ${n}</b><i class="${icon ? '' : 'solo'}">${icon ? `<img src="games/${v.id}.jpg" alt="">` : ''}<span>${PLAY}</span></i></button>
-<div class="info"><div><h3>${v.title}</h3><p class="about">${v.about}</p><p>${v.song ? v.song + ', ' : ''}${v.time || (v.seconds || Math.round(C.duration)) + ' seconds'}, ${levels} levels</p></div><div class="row"><button class="btn hot" data-play="${v.id}">${PLAY}Play</button><span class="best" id="best-${v.id}"></span></div></div></article>`; };
-$('n-trend').textContent = GAMES.length + 1 + ' games'; $('n-more').textContent = MORE.length + ' games';
-const showBest = () => ALL.forEach(v => { if (!$('best-' + v.id)) return; const d = done.get(v.id); $('best-' + v.id).innerHTML = (d ? 'Excellent' : '') + `<span role="img" aria-label="${d ? 3 : 0} of 3 stars">${stars(d ? 3 : 0, '#4A3D5E')}</span>`; });
-const LOCK = '<svg viewBox="0 0 54 62"><path d="M14 28V18a13 13 0 0 1 26 0v10" fill="none" stroke="#FFF9EF" stroke-width="7"/><rect x="4" y="26" width="46" height="34" rx="10" fill="#FFD84D"/><path d="M27 38v10" stroke="#1B1424" stroke-width="7" stroke-linecap="round"/></svg>';
-$('trend').innerHTML = GAMES.map((v, i) => card(v, i + 1)).join('') + '<div id="four"></div>';
-$('more').innerHTML = MORE.map((v, i) => card(v, i + 1)).join('') + `<div class="lock"><canvas id="lock-0" width="480" height="400"></canvas>${LOCK}<h3>New game</h3><p>Coming next</p></div>`;
-let open4 = false; try { open4 = !SITE.test && !!localStorage.getItem('nls-game4'); } catch {}
-function drawFour() {
-  $('four').innerHTML = open4 ? card(FOUR, 4)
-    : `<div class="gate">${LOCK}<h3>Game 4</h3><p>${FOUR.title}</p>${SITE.test || SITE.offerUrl ? '<button class="btn hot" id="unlock">Unlock</button>' : '<p>Opens soon</p>'}</div>`;
-  showBest();
-}
-drawFour();
-
-// characters, drawn live by the game engine. box = the part of the 1080x1920 game screen to show
-function scene(cv, id, box, opt = {}) {
-  const C = NLS.charts[id], e = makeEngine(cv, C, { alpha: true }), g = e.g, k = cv.width / box[2], from = e.levelStart(3), span = e.levelStart(4) - from;
-  return now => {
-    const t = from + (opt.at ?? now % span), beat = (e.pos(t) * 4 % 1 + 1) % 1, bob = Math.pow(1 - beat, 3);
-    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(k, 0, 0, k, -box[0] * k, -box[1] * k);
-    if (opt.bg) { g.fillStyle = opt.bg; g.fillRect(0, 0, 1080, 1920); g.fillStyle = opt.spot; e.el(540, 1300, 470, 470); g.fill(); }
-    if (opt.bg && e.FAST) e.mandala(t, 3);
-    e.left(t, bob); e.right(t, bob); e.face(t, 1, bob);
-    if (opt.notes) for (const h of C.hits) { const d = h.t - t; if (d < -.12 || d > C.bar) continue;
-      const y = e.HIT - Math.max(d, 0) * (e.HIT - 490) / C.bar; e.tile(h, y, d < 0 ? 1 + d / .12 : Math.max(0, Math.min(1, (y - box[1] - 40) / 90)), 1, 1); }
-  };
-}
-const live = [[$('door-trend'), scene($('door-trend'), 'mandala', [60, 900, 960, 600], { bg: '#B78BFF', spot: '#3DDC97' })],
-  [$('stage'), scene($('stage'), 'zora', [60, 620, 960, 880], { notes: true })],
-  [$('art-zora'), scene($('art-zora'), 'zora', [60, 900, 960, 600], { bg: '#58B7FF', spot: '#FFC83D' })],
-  [$('art-hero'), scene($('art-hero'), 'hero', [60, 900, 960, 600], { bg: '#FF6B52', spot: '#FFC83D' })],
-  [$('art-mandala'), scene($('art-mandala'), 'mandala', [60, 900, 960, 600], { bg: '#B78BFF', spot: '#3DDC97' })]];
-const seen = new Set(), io = new IntersectionObserver(es => es.forEach(x => x.isIntersecting ? seen.add(x.target) : seen.delete(x.target)));
-live.forEach(([cv, f]) => { f(.62); io.observe(cv); });
-scene($('lock-0'), 'zora', [300, 960, 480, 400], { at: .62 })(0);
-
-// move icons
-const MOVES = [['Blink', 'Games 1, 2 and 3', 'zora', 'eyes', 'eyes', '#FFD84D'], ['Wink', 'Game 1, level 4', 'zora', 'winkL', 'eyes', '#FFD84D'], ['Finger', 'Games 1 and 3', 'zora', 'finger', 'finger', '#4CC9F0'], ['Toes', 'Game 1', 'zora', 'toes', 'toes', '#FF6FAE'], ['Punch', 'Game 2', 'hero', 'toes', 'toes', '#4CC9F0'], ['Tongue', 'Games 2 and 3', 'hero', 'finger', 'finger', '#FF6FAE']];
-$('mv').innerHTML = MOVES.map((m, i) => `<div><canvas id="mv-${i}" width="300" height="300" aria-hidden="true"></canvas>${m[0]}<small>${m[1]}</small></div>`).join('');
-MOVES.forEach((m, i) => { const e = makeEngine($('mv-' + i), NLS.charts[m[2]], { alpha: true }); e.rr(8, 22, 284, 270, 66); e.paint(e.INK, 0); e.rr(12, 12, 276, 256, 60); e.paint(m[5], 12); e.icon(m[3], 150, m[3] === 'eyes' || m[3] === 'winkL' ? 146 : 140, m[3] === 'eyes' ? 1.25 : 1.7); });
-
-// ---------- unlocking game 4: visitor -> OGAds locker -> Redirect URL (game4-k7r2m9.html) -> back here ----------
-const gate = $('gate');
-const won = () => { $('offer').hidden = $('test').hidden = true; $('won').hidden = false; $('gh').textContent = 'Unlocked!'; $('gp').textContent = FOUR.title; open4 = true; drawFour(); $('now').focus(); };
-$('test').hidden = !SITE.test; $('slot').hidden = !SITE.test;
-$('now').onclick = () => { gate.close(); open('hands'); };
-document.addEventListener('click', e => { if (e.target.closest('#unlock')) { $('adult').checked = false; $('go').disabled = true; gate.showModal(); } });
-$('adult').onchange = e => { $('go').disabled = !e.target.checked; };
-$('go').onclick = () => { if (SITE.test) won(); else location.href = SITE.offerUrl; };
-$('shut').onclick = () => gate.close();
-// Adsterra banners: plain spaces on the page, never tied to the unlock
-const ADS = { banner: ['ad.html', 250] };
-// Adsterra Social Bar: loads once, only when ads are allowed
-let popOn = false;
-const showPop = on => { if (!on || popOn || SITE.test || !SITE.adsReady || !SITE.popUrl) return; popOn = true; const s = document.createElement('script'); s.dataset.cfasync = 'false'; s.src = SITE.popUrl; document.body.append(s); };
-const showAds = on => { $('choices').textContent = 'Ad choices (' + (on ? 'on' : 'off') + ')'; document.querySelectorAll('.ad').forEach(a => { const [src, h] = ADS[a.dataset.ad]; if (SITE.test) return; a.hidden = !on || !SITE.adsReady; a.lastElementChild.innerHTML = a.hidden ? '' : `<iframe src="${src}" title="Ad" height="${h}" scrolling="no"></iframe>`; }); };
-// Europe is asked before any ad loads. Elsewhere ads load, and "Ad choices" in the footer turns them off
-const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '', askFirst = !zone || /^(Europe|Arctic)\/|^Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)|^Asia\/(Nicosia|Famagusta)/.test(zone);
-let choice = null; try { choice = localStorage.getItem('nls-ads'); } catch {}
-const choose = c => { choice = c; try { localStorage.setItem('nls-ads', c); } catch {} if (c === 'no' && popOn) return location.reload(); $('ask').hidden = true; showAds(c === 'yes'); showPop(c === 'yes'); };
-$('yes').onclick = () => choose('yes'); $('no').onclick = () => choose('no'); $('choices').onclick = () => { $('ask').hidden = false; };
-{ const on = choice ? choice === 'yes' : !askFirst; showAds(on); showPop(on); } $('ask').hidden = SITE.test || !!choice || !askFirst;
-addEventListener('message', e => { if (e.origin !== location.origin || !e.data?.nlsAd) return; const a = document.querySelector(`.ad[data-ad="${e.data.nlsAd}"]`); if (!a) return; a.hidden = !e.data.h; const f = a.querySelector('iframe'); if (f && e.data.h) f.height = Math.min(e.data.h, 900); });
-
-// ---------- player ----------
-const cv = $('play'), vid = $('vid'), veil = $('veil'), dlg = $('dlg'), bufs = {}, TOP = 10000;
-
-const wrap = $('wrap'), spot = $('spot'), label = s => { $('pause').textContent = G.web && s !== 'Play' ? 'Pause / play' : s; $('live-pause').textContent = here ? s : 'Play'; };
-let here = true, web = null, drawn = '';                    // here = the player sits on the page, not in the window
-let ctx, G, C, E, src = null, startAt = 0, pos = 0, state = 'idle', run = 0;
-const now = () => src ? Math.max(0, Math.min(C.duration - .02, ctx.currentTime - startAt - (ctx.outputLatency || ctx.baseLatency || 0))) : pos;
-const fresh = () => { pos = 0; if (G.video) vid.currentTime = 0; $('end').hidden = true; $('turn').hidden = !G.wide; };
-function stop() { vid.pause(); if (web) { web.remove(); web = null; } if (src) { src.onended = null; src.stop(); src = null; } }
-function loadSong(id) {
-  return bufs[id] ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = `games/${id}-song.js`; s.onload = ok; s.onerror = no; document.head.append(s); })
-    .then(() => ctx.decodeAudioData(Uint8Array.from(atob(NLS.audio[id]), c => c.charCodeAt(0)).buffer))
-    .then(b => { delete NLS.audio[id]; return b; }).catch(e => { delete bufs[id]; throw e; });
-}
-async function start() {                                   // always called from a tap, so the sound is allowed
-  const me = ++run; state = 'loading'; 
-  if (G.web) {                                             // a complete game file: loaded only now, removed when the player closes
-    web = document.createElement('iframe'); web.allow = 'autoplay'; web.title = G.title; web.src = G.web + '#play';
-    web.onload = () => { if (me === run) { state = 'on'; label('Pause'); web.focus(); } }; wrap.prepend(web); return;
-  }
-  if (G.video) { try { await vid.play(); if (me === run) state = 'on'; } catch { if (me === run) state = vid.error ? 'error' : 'paused'; } label(state === 'on' ? 'Pause' : 'Play'); return; }
-  try {
-    ctx ||= new AudioContext(); const wake = ctx.resume(), buf = await loadSong(G.id); await wake;
-    if (me !== run) return;
-    src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
-    startAt = ctx.currentTime + .05 - pos; src.start(ctx.currentTime + .05, pos); src.onended = finish; state = 'on';
-  } catch { if (me === run) state = 'error'; }
-  label(state === 'on' ? 'Pause' : 'Play');
-}
-function pause() { if (state !== 'on' || G.web) return; if (!G.video) pos = now(); stop(); state = 'paused'; label('Play'); }
-function setup(id, onPage) {
-  run++; stop(); G = ALL.find(v => v.id === id); here = onPage; drawn = ''; (here ? spot : $('scr')).append(wrap);
-  const file = G.video || G.web; wrap.classList.toggle('web', !!G.web); $('turn').hidden = !G.wide; cv.hidden = !!file; vid.hidden = !G.video; veil.hidden = true; veil.dataset.s = ''; $('end').style.top = G.endTop || '';
-  if (G.video && vid.getAttribute('src') !== G.video) vid.src = G.video;
-  if (!file) { C = NLS.charts[id]; E = makeEngine(cv, C); }
-  fresh();
-}
-function open(id) { setup(id, false); if (!dlg.open) dlg.showModal(); $('pause').focus(); start(); }
-function park() { setup(GAMES[0].id, true); state = 'paused'; label('Play'); frame(); }      // game 1 waits in its place on the page
-function close() { if (dlg.open) dlg.close(); park(); showBest(); }
-const nextGame = () => ALL.slice(ALL.indexOf(G) + 1).find(v => v !== FOUR || open4);     // skips game 4 while it is locked
-function finish() {
-  src = null; if (!G.video) pos = C.duration - .02; state = 'end'; label('Play');
-  done.set(G.id); showBest();                                          // finishing the song always gives the full score and all stars
-  $('eh').textContent = G.video || G.web ? `Score ${G.score} / ${G.score}` : E.FAST ? `Score ${C.passes.length} / ${C.passes.length}` : 'Score ' + fmt(TOP); $('es').textContent = 'Excellent!';
-  $('turn').hidden = true; $('stars').innerHTML = stars(3); $('et').textContent = 'You finished every level.';
-  $('next').hidden = !nextGame(); $('end').hidden = false; $('again').focus({ preventScroll: true });
-}
-// games without their own score board: stays at 0 in the intro, then climbs with every move from level 1
-function scoreBar(t) {
-  const { text, rr, paint, INK, WHITE } = E, hs = C.hits.filter(h => h.lv >= 1), past = hs.filter(h => h.t <= t), d = past.length ? t - past.at(-1).t : 9;
-  const n = Math.round(TOP * (past.length - (d < .2 ? 1 - d / .2 : 0)) / hs.length), pop = d < .25 ? 1 - d / .25 : 0;
-  rr(230, 74, 620, 116, 58); paint(INK, 0); text('SCORE', 372, 134, 50, WHITE); text(fmt(n), 660, 134, 82 * (1 + pop * .12), '#FFD84D', 330);
-}
-function frame() {
-  const key = G.id + state + pos; if (here && state !== 'on' && state !== 'loading' && key === drawn) return; drawn = key;      // nothing moves: do not draw again
-  if (G.video || G.web) { const s = state === 'on' || state === 'end' ? '' : state; if (veil.dataset.s !== s) { veil.dataset.s = s; veil.hidden = !s; veil.innerHTML = s === 'paused' ? PLAY : s === 'error' ? 'The video did not load' : 'Loading the game'; } return; }
-  const t = now(), g = E.g, { text, paint, INK } = E;
-  E.draw(t);
-  if (!E.FAST) scoreBar(t);
-  if (state !== 'on' && state !== 'end') { g.fillStyle = 'rgba(27,20,36,.55)'; g.fillRect(0, 0, 1080, 1920);
-    if (state === 'paused') { E.el(540, 960, 130, 130); paint('#FFD84D', 10); g.beginPath(); g.moveTo(500, 890); g.lineTo(610, 960); g.lineTo(500, 1030); g.closePath(); g.fillStyle = INK; g.fill(); }
-    else text(state === 'error' ? 'The song did not load. Tap to retry.' : 'Loading the song', 540, 960, 64, '#FFF9EF', 900); }
-}
-document.addEventListener('click', e => { const b = e.target.closest('[data-play]'); if (b) open(b.dataset.play); });
-cv.addEventListener('click', () => toggle()); vid.addEventListener('click', () => toggle()); vid.addEventListener('ended', () => dlg.open && G.video && finish());
-addEventListener('message', e => { if (web && e.source === web.contentWindow && e.origin === location.origin && e.data?.nlsGame === 'ended') finish(); });
-new IntersectionObserver(([x]) => { if (x.isIntersecting) seen.add(spot); else { seen.delete(spot); if (here) pause(); } }).observe(spot);      // out of sight: pause
-const redo = () => { stop(); fresh(); start(); }, toggle = () => state === 'on' ? (G.web ? web.contentDocument.getElementById('c')?.click() : pause()) : state === 'end' ? redo() : state !== 'loading' && start();
-$('pause').onclick = toggle; $('redo').onclick = $('again').onclick = redo; $('quit').onclick = close;
-$('live-pause').onclick = toggle; $('live-redo').onclick = redo;
-$('hero-play').onclick = () => { $('live').scrollIntoView({ block: 'center' }); if (state === 'end') redo(); else if (state !== 'on' && state !== 'loading') start(); };
-$('next').onclick = () => open(nextGame().id);
-dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
-document.addEventListener('visibilitychange', () => document.hidden && pause());
-addEventListener('keydown', e => { if (!dlg.open || e.repeat) return;
-  if (e.code === 'Space' && state !== 'end') { e.preventDefault(); toggle(); } });
-addEventListener('keyup', e => { if (dlg.open && e.code === 'Space' && state !== 'end') e.preventDefault(); });
-// the menu in the corner
-const menu = on => { $('menu').hidden = !on; $('lines').setAttribute('aria-expanded', on); };
-$('lines').onclick = () => menu($('menu').hidden);
-document.addEventListener('click', e => { if (!e.target.closest('#lines') && !e.target.closest('#menu strong')) menu(false); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && !$('menu').hidden) { menu(false); $('lines').focus(); } });
-// two sections, each with its own address: #trending and #body (#other is the old one and still works). Anything else is the home page
-function route() {
-  const h = location.hash, on = h === '#trending' ? 'v-trend' : h === '#body' || h === '#other' ? 'v-more' : 'pick';
-  if (dlg.open) close(); else pause();
-  ['pick', 'v-trend', 'v-more'].forEach(i => { $(i).hidden = i !== on; });
-  document.body.classList.toggle('inside', on !== 'pick');
-  if (on !== 'pick') scrollTo({ top: 0, behavior: 'instant' });
-  else if (h.length > 1) $(h.slice(1))?.scrollIntoView({ behavior: 'instant' });
-}
-addEventListener('hashchange', route); park(); route();
-(function loop(ms) { if (dlg.open || seen.has(spot)) frame(); if (!dlg.open && !still) for (const [c, f] of live) if (seen.has(c)) f(ms / 1000); requestAnimationFrame(loop); })(0);
-}
-</script></body></html>
+<dialog id="gate" aria-labelledby="gh"><div id="locked"><h2 id="gh">The secret case</h2><p>Bonus game. Finish one short offer to unlock it. All other games are free.</p>
+<div class="way a"><h3>Unlock now</h3><p>The offer comes from another company. Read what it asks for, and never pay to unlock a game.</p><label><input type="checkbox" id="adult">I am 18 or older</label><button class="btn hot" id="go" disabled>Unlock now</button><p>Offer companies may use cookies. <a href="/privacy.html" style="color:inherit">Privacy</a></p></div>
+<div class="way b"><h3>Unlock free</h3><p>Finish a game on 3 different days. One stamp a day. Any age.</p><span class="dots" data-dots></span><p id="stampmsg" style="font-weight:700"></p><button class="btn" id="free">Play a free game</button></div></div>
+<div id="opened" hidden><h2>Case open!</h2><p>Somebody ate Mom's secret chocolate. Find the liar.</p><div class="way b" style="border:0;background:none"><button class="btn hot now" id="playsecret">PLAY NOW</button></div></div>
+<div class="links"><button class="btn" id="shut">Close</button></div></dialog>
+</body></html>
