@@ -18,16 +18,19 @@ function startStats() {                                    // Google Analytics 4
 }
 // the Social Bar waits until the page has settled and no game is open
 const showPop = () => { if (!adsOn || popAsked || !SITE.popUrl || dlg.open || state === 'on' || state === 'loading') return; popAsked = true; const s = document.createElement('script'); s.dataset.cfasync = 'false'; s.src = SITE.popUrl; document.body.append(s); };
-const fillAd = (a, on) => { a.hidden = !on; a.lastElementChild.innerHTML = on ? '<iframe src="/ad.html" title="Ad" width="300" height="250" scrolling="no" loading="lazy"></iframe>' : ''; };
+// Europe: no message when the site opens. The question sits in the empty ad space (home page and end screen) until it is answered
+const mustAsk = () => !SITE.test && askFirst && (!choice || (SITE.gaId && choice === 'yes' && !get('stats')));
+const ASK = () => `<section class="okads"><strong>Keep these games free?</strong><p>${SITE.gaId ? 'Our partners use cookies to show ads and to count visits.' : 'Our ad partners use cookies to show and measure ads.'} <a href="/privacy.html">Privacy</a></p><span><button class="btn" data-ads="no">No ads</button><button class="btn" data-ads="yes">Yes, show ads</button></span></section>`;
+const fillAd = (a, on, ask) => { a.classList.toggle('asks', !!ask); if (ask) { a.hidden = false; a.lastElementChild.innerHTML = ASK(); return; } a.hidden = !on; a.lastElementChild.innerHTML = on ? '<iframe src="/ad.html" title="Ad" width="300" height="250" scrolling="no" loading="lazy"></iframe>' : ''; };
 function apply() {
   const yes = choice ? choice === 'yes' : !askFirst; adsOn = yes && SITE.adsReady && !SITE.test;
   if (yes && (!askFirst || get('stats') === 'yes')) startStats();
-  fillAd($('homead'), adsOn); $('choices').textContent = 'Ad choices (' + (yes ? 'on' : 'off') + ')'; setTimeout(showPop, 4000);
+  fillAd($('homead'), adsOn, mustAsk()); $('choices').textContent = 'Ad choices (' + (yes ? 'on' : 'off') + ')'; setTimeout(showPop, 4000);
 }
 function choose(c) {
   const before = popAsked || gaOn; choice = c; set('ads', c); set('stats', c); $('ask').hidden = true;
   if (c === 'no') document.cookie.split(';').forEach(x => { const n = x.split('=')[0].trim(); if (/^_ga/.test(n)) for (const d of ['', ';domain=' + location.hostname, ';domain=.' + location.hostname.replace(/^www\./, '')]) document.cookie = n + '=;path=/;max-age=0' + d; });
-  if (c === 'no' && before) return location.reload(); apply();
+  if (c === 'no' && before) return location.reload(); apply(); if (!end.hidden) fillAd($('endad'), adsOn && !here);
 }
 $('yes').onclick = () => choose('yes'); $('no').onclick = () => choose('no'); $('choices').onclick = () => { $('ask').hidden = false; };
 // an empty ad closes its space only when that moves nothing the visitor is looking at
@@ -159,7 +162,7 @@ function finish(score = G.max) {
   $('eb').textContent = beat && G === here1 ? (score > beat ? `You beat your friend's ${points(G, beat)}!` : score === beat ? `Same as your friend: ${points(G, beat)}` : `Your friend got ${points(G, beat)}`) : full ? 'You finished every level.' : 'The liar got away. Try again!';
   $('nn').textContent = nextGame().title; $('dare').textContent = 'Challenge a friend';
   if (!here && !G.secret) { $('endcase').innerHTML = secret('end', 'strip', first && isOpen() ? '3 stamps! The case is open.' : G.id === 'who_is_lying' ? 'You found 4 liars. There is a 5th one.' : undefined); caseSeen.observe($('endcase').firstElementChild); } else $('endcase').innerHTML = '';
-  $('turn').hidden = true; draw(); fillAd($('endad'), adsOn && !here); end.hidden = false; end.scrollTop = 0; $('next').focus({ preventScroll: true });
+  $('turn').hidden = true; draw(); fillAd($('endad'), adsOn && !here, !here && mustAsk()); end.hidden = false; end.scrollTop = 0; $('next').focus({ preventScroll: true });
 }
 async function dare() {
   const text = G.secret ? (result >= G.max ? 'I found the secret liar. Can you?' : 'The secret liar fooled me. Can you find them?') : `I got ${points(G, result)}. Can you beat me?`;
@@ -184,6 +187,7 @@ function frame() {
     else text(state === 'error' ? 'The song did not load. Tap to retry.' : 'Loading the song', 540, 960, 64, '#FFF9EF', 900); }
 }
 document.addEventListener('click', e => {
+  const k = e.target.closest('[data-ads]'); if (k) return choose(k.dataset.ads);
   const c = e.target.closest('[data-case]'), b = e.target.closest('[data-play]');
   if (c) openCase(c.dataset.case); else if (b && !e.ctrlKey && !e.metaKey) { e.preventDefault(); open(b.dataset.play, b.dataset.from || (b.closest('#trendnow') ? 'trending_now' : 'all_games')); }
   if (!e.target.closest('#lines') && !e.target.closest('#menu strong')) menu(false);
@@ -207,7 +211,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && !$('menu').hidden) 
 
 // ---------- start ----------
 if (history.state?.nls) history.replaceState(null, '');
-park(); draw(); $('ask').hidden = SITE.test || !(askFirst && (!choice || (SITE.gaId && choice === 'yes' && !get('stats')))); apply();
+park(); draw(); apply();
 if (location.hash === '#other' || location.hash === '#games') $(location.hash === '#other' ? 'body' : 'all').scrollIntoView({ behavior: 'instant' });      // old links
 if (query.get('unlocked') && isOpen()) {                    // back from the offer
   query.delete('unlocked'); history.replaceState(null, '', location.pathname + (query.size ? '?' + query : ''));
